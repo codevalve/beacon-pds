@@ -187,6 +187,34 @@ func TestCLIGalileoFixture(t *testing.T) {
 	}
 }
 
+func TestCLIMessengerFixture(t *testing.T) {
+	lblPath := filepath.Join("..", "..", "fixtures", "mess_real", "MAGMSOSCIAVG11082_60_V08.LBL")
+
+	if err := run([]string{"inspect", lblPath}); err != nil {
+		t.Fatalf("inspect messenger failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "mess_mso.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblPath,
+		outParquet,
+		"--sidecar",
+	}); err != nil {
+		t.Fatalf("convert messenger failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 504 {
+		t.Fatalf("NumRows = %d, want 504", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)

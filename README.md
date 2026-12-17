@@ -39,6 +39,11 @@ Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII 
       <strong>Galileo</strong><br />
       <sub>MAG Asteroid Flyby (PDS3 ASCII)</sub>
     </td>
+    <td align="center">
+      <img src="docs/badges/messenger.svg" width="128" height="128" alt="MESSENGER Supported" /><br />
+      <strong>MESSENGER</strong><br />
+      <sub>Mercury MSO MAG (PDS3 ASCII)</sub>
+    </td>
   </tr>
 </table>
 
