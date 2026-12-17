@@ -163,6 +163,7 @@ jobs:
                           sf.write(f"### DuckDB Test Query (`{pq}`)\n")
                           sf.write("```sql\n")
                           sf.write("INSTALL httpfs; LOAD httpfs;\n")
+                          sf.write("SET unsafe_disable_etag_checks = true;\n")
                           sf.write(f"SELECT * FROM '{dl_url}' LIMIT 5;\n")
                           sf.write("```\n\n")
           PY
