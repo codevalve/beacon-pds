@@ -1,0 +1,331 @@
+{
+  "tool": "pds42pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T21:44:37Z",
+  "source": {
+    "label_file": "wav_2023-364T00-00-00_e-dens-i_v1.0.lblx",
+    "data_file": "wav_2023-364T00-00-00_e-dens-i_v1.0.csv",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/juno-waves-electron-density/data_io/2023345_orbit_57/",
+    "data_set_id": "urn:nasa:pds:juno_waves_electron-density:data_io:2023-364t00-00-00",
+    "product_id": "2023-364t00-00-00",
+    "record_bytes": 0,
+    "declared_rows": 16
+  },
+  "stats": {
+    "total_rows": 16,
+    "accepted_rows": 16,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "juno_io_edens.parquet": "52b54e8a124050555225fd3119d52a4a3e8207dd2ecb4721279b71a49e83114a",
+    "wav_2023-364T00-00-00_e-dens-i_v1.0.csv": "d27f02d9d2124fbf8b09fe89bbba5a71d24d24eab496cfe427451879105d9ea7",
+    "wav_2023-364T00-00-00_e-dens-i_v1.0.lblx": "2e4fad06bd29327976c9bd1a2b0887668e0060b54831370226ba76b1fe5c9db8"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "SCET",
+      "pds_data_type": "TIME",
+      "parquet_type": "TIMESTAMP_MILLIS (UTC)",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "UTC",
+      "description": "Spacecraft event time for the digitized frequency"
+    },
+    {
+      "column_number": 2,
+      "name": "MarkedValue",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "The digitized frequency, done by human user for the purpose of finding out the number density"
+    },
+    {
+      "column_number": 3,
+      "name": "Bmag",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "nT",
+      "description": "Magnetic field magnitude"
+    },
+    {
+      "column_number": 4,
+      "name": "Fce",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Electron cyclotron frequency"
+    },
+    {
+      "column_number": 5,
+      "name": "Fci",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Ion cyclotron frequency, assumes ions are H+"
+    },
+    {
+      "column_number": 6,
+      "name": "Fpe",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Electron plasma frequency"
+    },
+    {
+      "column_number": 7,
+      "name": "Fpe_Fce",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "description": "Ratio between electron plasma and electron cyclotron frequencies"
+    },
+    {
+      "column_number": 8,
+      "name": "Fuhr",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Upper hybrid resonance frequency"
+    },
+    {
+      "column_number": 9,
+      "name": "Flhr",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Lower hybrid resonance frequency, assumes ions are H+"
+    },
+    {
+      "column_number": 10,
+      "name": "F_L0",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Cutoff of left handed polarized waves"
+    },
+    {
+      "column_number": 11,
+      "name": "F_R0",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Hz",
+      "description": "Cutoff of right handed polarized waves"
+    },
+    {
+      "column_number": 12,
+      "name": "N_e",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "cm^-3",
+      "description": "Electron Number Density"
+    },
+    {
+      "column_number": 13,
+      "name": "MarkedType",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 0,
+      "bytes": 0,
+      "description": "The type of frequency being digitized. The options are the lower and upper hybrid frequencies (Flhr, Fuhr) plasma frequency (Fpe), and left and right handed polarized waves (F_L0, F_R0)"
+    },
+    {
+      "column_number": 14,
+      "name": "Feature",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 0,
+      "bytes": 0,
+      "description": "The visual feature in the spectrogram used to anchor the measurement. Defined values follow: 1. \"bottom\" This denoted the bottom of a feature,usually one extended in frequency, hence, this is the low-frequency cutoff 2. \"manual\" The frequency was determined by identifying a feature with the cursor -- no algorithm was used. In practice, the user draws a box and a horizontal frequency line is selected for the frequencies to be used in that time interval. Usually, this is used when a cutoff frequency or a peak frequency is weak enough that the bottom/top/peak algorithm has difficulty selecting a feature. 3. \"manual-diag\" Same as manual, except that the selected frequencies lie along a diagonal of the drawn box. This works well when there's a steep gradient in frequency but, again, the algorithm has a hard time picking out top/bottom/peak. 4. \"peak\" This is the peak of a narrowband spectral feature. 5. \"top\" This denoted the top of a feature -- usually one extended in frequency, hence, this is the high-frequency cutoff. 6. \"relabel\" This is an option that allows the user to re-define a spectral feature, e.g. from fuh to fpe, and is useful when the operator mislabeled the feature to begin with and doesn't want to redo the digitization, or if the user 'guesses' that this must be one characteristic frequency, but after the tool calculates the other frequencies the user realizes a different definition might work better. Alone, it doesn't tell you what visual feature was digitized."
+    },
+    {
+      "column_number": 15,
+      "name": "Quality",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 0,
+      "bytes": 0,
+      "missing_constant": "f",
+      "description": "Currently unused, always set to 'f', may contain a quality rating in future versions of the product."
+    },
+    {
+      "column_number": 16,
+      "name": "Author",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 0,
+      "bytes": 0,
+      "description": "Initials of person who digitized the measurement"
+    },
+    {
+      "column_number": 17,
+      "name": "Altitude",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "km",
+      "description": "Altitude above the Jupiter 1 bar atmospheric pressure height"
+    },
+    {
+      "column_number": 18,
+      "name": "Radius",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Rj",
+      "description": "Radial distance from the center of Jupiter"
+    },
+    {
+      "column_number": 19,
+      "name": "Mshell",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "description": "M-shell location of the data points"
+    },
+    {
+      "column_number": 20,
+      "name": "MagLat",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "deg",
+      "description": "magnetic latitude"
+    },
+    {
+      "column_number": 21,
+      "name": "Latitude",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "deg",
+      "description": "Jupiter Planetocentric Latitude"
+    },
+    {
+      "column_number": 22,
+      "name": "Jovigraphic_latitude",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "deg",
+      "description": "latitude in the Jovigraphic coordinate system"
+    },
+    {
+      "column_number": 23,
+      "name": "Centrifugal_latitude",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "deg",
+      "description": "latitude above Jupiter's centrifugal equator"
+    },
+    {
+      "column_number": 24,
+      "name": "MLT",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "hours",
+      "description": "Magnetic Local Time"
+    },
+    {
+      "column_number": 25,
+      "name": "LT",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "hours",
+      "description": "Solar Local Time on Jupiter"
+    },
+    {
+      "column_number": 26,
+      "name": "WestLong",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "deg",
+      "description": "West Longitude"
+    },
+    {
+      "column_number": 27,
+      "name": "Io_Radius",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Ri",
+      "description": "Distance from the barycenter of Io at which the in situ observation was made."
+    },
+    {
+      "column_number": 28,
+      "name": "Io_Altitude",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "km",
+      "description": "Distance from the Juno sub-spacecraft point on the Io surface as defined by the NAIF spice planetary constants file in the PDS3 dataset \"JNO-J/E/SS-SPICE-6-V1.0\"."
+    },
+    {
+      "column_number": 29,
+      "name": "CoRot_X",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Ri",
+      "description": "The X coordinate in a non inertial frame centered at the Io barycenter that rotates once for each orbit of Io. The X axis roughly points along the moon's velocity vector and can be thought of as the direction of plasma flow past the moon."
+    },
+    {
+      "column_number": 30,
+      "name": "CoRot_Y",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Ri",
+      "description": "The Y coordinate in a non inertial frame centered at the Io barycenter that rotates once for each orbit of Io. The Y axis roughly points towards Jupiter."
+    },
+    {
+      "column_number": 31,
+      "name": "CoRot_Z",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 0,
+      "bytes": 0,
+      "unit": "Ri",
+      "description": "The Z coordinate in a non inertial frame centered at the Io barycenter that rotates once for each orbit of Io. The Z axis roughly aligns with the moon's orbital angular momentum vector."
+    }
+  ]
+}
