@@ -21,5 +21,7 @@ jobs:
       - name: Run tests
         run: go test -v ./...
 
-      - name: Verify static build
-        run: CGO_ENABLED=0 go build -trimpath -o /tmp/pds32pq ./cmd/pds32pq
+      - name: Verify static builds
+        run: |
+          CGO_ENABLED=0 go build -trimpath -o /tmp/pds32pq ./cmd/pds32pq
+          CGO_ENABLED=0 go build -trimpath -o /tmp/pds42pq ./cmd/pds42pq

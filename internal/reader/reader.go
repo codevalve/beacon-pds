@@ -66,6 +66,12 @@ func Stream(r io.Reader, label *odl.Label, opts Options, onRow func(rowNum int, 
 		}
 	}
 
+	if label.TableOffsetBytes > 0 {
+		if _, err := io.CopyN(io.Discard, r, label.TableOffsetBytes); err != nil {
+			return Stats{}, fmt.Errorf("skip %d header bytes: %w", label.TableOffsetBytes, err)
+		}
+	}
+
 	br := bufio.NewReaderSize(r, 64*1024)
 	for rec := 1; rec < label.TableStartRecord; rec++ {
 		if _, err := br.ReadBytes('\n'); err != nil {

@@ -1,0 +1,152 @@
+{
+  "tool": "pds42pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T21:22:48Z",
+  "source": {
+    "label_file": "mvn_mag_l2_2014283ss1s_20141010_v01_r01.xml",
+    "data_file": "mvn_mag_l2_2014283ss1s_20141010_v01_r01.sts",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/maven-mag-calibrated/data/ss/1sec/2014/10/",
+    "data_set_id": "urn:nasa:pds:maven.mag.calibrated:data.ss:mvn_mag_l2_2014283ss1s_20141010",
+    "product_id": "mvn_mag_l2_2014283ss1s_20141010",
+    "record_bytes": 150,
+    "declared_rows": 86319
+  },
+  "stats": {
+    "total_rows": 100,
+    "accepted_rows": 100,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "mvn_mag_l2_2014283ss1s_20141010_sample.parquet": "0a6145a0f0e982e2f0420182cf8d6ccfb44829789f02ee67d4b905ee81375da7",
+    "mvn_mag_l2_2014283ss1s_20141010_v01_r01.sts": "581d292c1255bf37e776bded119224bf300eb69a429fabd6fa99140af4f571f5",
+    "mvn_mag_l2_2014283ss1s_20141010_v01_r01.xml": "4532b9b2d3f6adb2caa367d9020145a3dd9a70c97751918f109d371f7e02ae71"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "SAMPLE UTC",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 3,
+      "bytes": 21,
+      "description": "Universal time of the sample at the spacecraft. The time appears as 6 integer columns (year, day of year, hour, minute, seconds, millisecond). Individual elements of the time column are separated by a single ASCII space character and have leading zeros omitted. The individual elements can be read by using the following FORTRAN format: '(2X,I4,1X,I3,3(1X,I2),1X,I3)' IYR IDOY IHR IMIN ISEC IMSEC"
+    },
+    {
+      "column_number": 2,
+      "name": "DECIMAL DAY",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 25,
+      "bytes": 13,
+      "description": "Decimal day of year. This column provides a second representation of the sample time."
+    },
+    {
+      "column_number": 3,
+      "name": "BX SUN-STATE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 40,
+      "bytes": 9,
+      "unit": "nT",
+      "description": "B-field X-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 4,
+      "name": "BY SUN-STATE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 50,
+      "bytes": 9,
+      "unit": "nT",
+      "description": "B-field Y-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 5,
+      "name": "BZ SUN-STATE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 60,
+      "bytes": 9,
+      "unit": "nT",
+      "description": "B-field Z-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 6,
+      "name": "INSTRUMENT RANGE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 70,
+      "bytes": 3,
+      "description": "Instrument dynamic range identifier at time of the sample. Pertains to B components."
+    },
+    {
+      "column_number": 7,
+      "name": "X",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 75,
+      "bytes": 14,
+      "unit": "km",
+      "description": "Spacecraft position X-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 8,
+      "name": "Y",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 90,
+      "bytes": 14,
+      "unit": "km",
+      "description": "Spacecraft position Y-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 9,
+      "name": "Z",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 105,
+      "bytes": 14,
+      "unit": "km",
+      "description": "Spacecraft position Z-component in Sun-State coordinate system."
+    },
+    {
+      "column_number": 10,
+      "name": "BDX PAYLOAD",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 121,
+      "bytes": 7,
+      "unit": "nT",
+      "description": "B-field X-component dynamic correction in Payload coordinate system."
+    },
+    {
+      "column_number": 11,
+      "name": "BDY PAYLOAD",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 129,
+      "bytes": 7,
+      "unit": "nT",
+      "description": "B-field Y-component dynamic correction in Payload coordinate system."
+    },
+    {
+      "column_number": 12,
+      "name": "BDZ PAYLOAD",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 137,
+      "bytes": 7,
+      "unit": "nT",
+      "description": "B-field Z-component dynamic correction in Payload coordinate system."
+    },
+    {
+      "column_number": 13,
+      "name": "INSTRUMENT RANGE_2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 145,
+      "bytes": 4,
+      "description": "Instrument dynamic range identifier at time of the sample. Pertains to B components."
+    }
+  ]
+}
