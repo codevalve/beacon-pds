@@ -107,3 +107,12 @@ END
 		t.Fatal("expected error for unterminated COLUMN object, got nil")
 	}
 }
+
+func TestUnquoteSingleAndDouble(t *testing.T) {
+	if got := unquote(`'N/A'`); got != "N/A" {
+		t.Errorf("unquote single = %q, want N/A", got)
+	}
+	if got := unquote(`"NANOTESLA"`); got != "NANOTESLA" {
+		t.Errorf("unquote double = %q, want NANOTESLA", got)
+	}
+}
