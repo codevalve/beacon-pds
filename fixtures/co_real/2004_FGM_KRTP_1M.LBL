@@ -1,0 +1,188 @@
+PDS_VERSION_ID                = PDS3                                          
+DATA_SET_ID                   = "CO-E/SW/J/S-MAG-4-SUMM-1MINAVG-V2.1"         
+STANDARD_DATA_PRODUCT_ID      = "FGM L1B KRTP 1MIN"                           
+PRODUCT_ID                    = "2004_FGM_KRTP_1M"                            
+PRODUCT_TYPE                  = "DATA"                                        
+PRODUCT_VERSION_ID            = "7"                                           
+PRODUCT_CREATION_TIME         = 2023-09-18T14:56:40                           
+                                                                              
+START_TIME                    = 2004-05-11T00:00:30                           
+STOP_TIME                     = 2004-12-31T23:59:30                           
+SPACECRAFT_CLOCK_START_COUNT  = "1/1462926256.094"                            
+SPACECRAFT_CLOCK_STOP_COUNT   = "1/1483230328.160"                            
+                                                                              
+INSTRUMENT_HOST_NAME          = "CASSINI ORBITER"                             
+INSTRUMENT_HOST_ID            = "CO"                                          
+MISSION_PHASE_NAME            = "NULL"                                        
+ORBIT_NAME                    = "N/A"                                         
+TARGET_NAME                   = {"SOLAR WIND", "SATURN"}                      
+INSTRUMENT_NAME               = "DUAL TECHNIQUE MAGNETOMETER"                 
+INSTRUMENT_ID                 = "MAG"                                         
+DESCRIPTION                   = "                                             
+      Cassini magnetic-field 1 minute averages for the year 2004 in KRTP      
+      coordinates. KRTP coordinates are the standard right-handed spherical   
+      triad: R (Saturn to spacecraft), Phi (parallel to Saturn's equator),    
+      and Theta (completes right handed set).                                 
+                                                                              
+      These MAG data were processed (calibrated, rotated into KRTP            
+      coordinates, and averaged) by the Cassini MAG team at Imperial          
+      College. They were provided to PDS by the MAG team Co-I at UCLA.        
+      Trajectory and the number of points in the average were added at the    
+      PDS/PPI node. For more information on this and previous versions,       
+      please refer to the PDS catalog file for this data set                  
+      (CO_MAG_CAL_1MIN_DS.CAT)."                                              
+                                                                              
+SPICE_FILE_NAME               = "CAS_2004.MK"                                 
+                                                                              
+^TABLE                        = "2004_FGM_KRTP_1M.TAB"                        
+MD5_CHECKSUM                  = "9fbb51d9d8784c48410f36867f899cb2"            
+RECORD_TYPE                   = FIXED_LENGTH                                  
+RECORD_BYTES                  = 96                                            
+FILE_RECORDS                  = 312259                                        
+OBJECT                        = TABLE                                         
+  INTERCHANGE_FORMAT          = "ASCII"                                       
+  ROWS                        = 312259                                        
+  COLUMNS                     = 10                                            
+  ROW_BYTES                   = 96                                            
+  DESCRIPTION                 = "                                             
+      "                                                                       
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "TIME"                                        
+    COLUMN_NUMBER             = 1                                             
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = TIME                                          
+    START_BYTE                = 1                                             
+    BYTES                     = 19                                            
+    DESCRIPTION               = "                                             
+      Spacecraft event time of the sample."                                   
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BR"                                          
+    COLUMN_NUMBER             = 2                                             
+    UNIT                      = "nT"                                          
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 21                                            
+    BYTES                     = 10                                            
+    VALID_MINIMUM             = -44000.000                                    
+    VALID_MAXIMUM             = 44000.000                                     
+    MISSING_CONSTANT          = 99999.999                                     
+    DESCRIPTION               = "                                             
+      KRTP radial (r) component of the magnetic-field in nT. R is along the   
+      Saturn to spacecraft line, positive away from Saturn."                  
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BTHETA"                                      
+    COLUMN_NUMBER             = 3                                             
+    UNIT                      = "nT"                                          
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 32                                            
+    BYTES                     = 10                                            
+    VALID_MINIMUM             = -44000.000                                    
+    VALID_MAXIMUM             = 44000.000                                     
+    MISSING_CONSTANT          = 99999.999                                     
+    DESCRIPTION               = "                                             
+      KRTP southward (theta) component of the magnetic field in nT. Theta     
+      completes the right handed set (Phi x R) and is positive southward."    
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BPHI"                                        
+    COLUMN_NUMBER             = 4                                             
+    UNIT                      = "nT"                                          
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 43                                            
+    BYTES                     = 10                                            
+    MISSING_CONSTANT          = 99999.999                                     
+    VALID_MINIMUM             = -44000.000                                    
+    VALID_MAXIMUM             = 44000.000                                     
+    DESCRIPTION               = "                                             
+      KRTP azimuthal (phi) component of the magnetic field in nT. Phi is      
+      parallel to Saturn's equator, perpendicular to the Saturn-spacecraft    
+      line (Omega x R)."                                                      
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BTOTAL"                                      
+    COLUMN_NUMBER             = 5                                             
+    UNIT                      = "nT"                                          
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 54                                            
+    BYTES                     = 10                                            
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 44000.000                                     
+    MISSING_CONSTANT          = 99999.999                                     
+    DESCRIPTION               = "                                             
+      Average of the magnetic field magnitudes in nT."                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "RANGE"                                       
+    COLUMN_NUMBER             = 6                                             
+    UNIT                      = "SATURN RADII"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 65                                            
+    BYTES                     = 8                                             
+    MISSING_CONSTANT          = 999.9999                                      
+    DESCRIPTION               = "                                             
+      Range from Saturn center of mass to the spacecraft in units of Rs =     
+      60268 km."                                                              
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "LATITUDE"                                    
+    COLUMN_NUMBER             = 7                                             
+    UNIT                      = "DEGREE"                                      
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 74                                            
+    BYTES                     = 6                                             
+    MISSING_CONSTANT          = 999.99                                        
+    DESCRIPTION               = "                                             
+      Planetographic latitude of the spacecraft in degrees."                  
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "EAST LONGITUDE"                              
+    COLUMN_NUMBER             = 8                                             
+    UNIT                      = "DEGREE"                                      
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 81                                            
+    BYTES                     = 6                                             
+    MISSING_CONSTANT          = 999.99                                        
+    DESCRIPTION               = "                                             
+      Planetographic east longitude of the spacecraft in degrees."            
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "LOCAL HOUR"                                  
+    COLUMN_NUMBER             = 9                                             
+    UNIT                      = "HOURS"                                       
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 88                                            
+    BYTES                     = 4                                             
+    MISSING_CONSTANT          = 99.9                                          
+    DESCRIPTION               = "                                             
+      Angle between the observer's (Cassini) sub-Saturn meridian and the      
+      anti-sunward meridian, measured in Saturn's equatorial plane in the     
+      direction of planetary rotation. The local hour angle is converted to a 
+      decimal hour (one hour equal to fifteen degrees longitude). The sun     
+      meridian is defined to be noon (12.000), with midnight (0.000) opposite 
+      it. Dawn (6.000) and dusk (18.000) are where the sun rises and sets     
+      according to the planet's rotation."                                    
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "NPTS"                                        
+    COLUMN_NUMBER             = 10                                            
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = ASCII_INTEGER                                 
+    START_BYTE                = 93                                            
+    BYTES                     = 2                                             
+    MISSING_CONSTANT          = -1                                            
+    DESCRIPTION               = "                                             
+      Number of points in the average."                                       
+  END_OBJECT                  = COLUMN                                        
+END_OBJECT                    = TABLE                                         
+END                                                                           

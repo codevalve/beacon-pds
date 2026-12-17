@@ -130,6 +130,35 @@ func TestCLIVoyager2SampleFixture(t *testing.T) {
 	}
 }
 
+func TestCLICassiniSampleFixture(t *testing.T) {
+	lblPath := filepath.Join("..", "..", "fixtures", "co_real", "2004_FGM_KRTP_1M.LBL")
+
+	if err := run([]string{"inspect", lblPath}); err != nil {
+		t.Fatalf("inspect cassini failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "co_sample.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblPath,
+		outParquet,
+		"--max-rows", "100",
+		"--sidecar",
+	}); err != nil {
+		t.Fatalf("convert cassini failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 100 {
+		t.Fatalf("NumRows = %d, want 100", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)
