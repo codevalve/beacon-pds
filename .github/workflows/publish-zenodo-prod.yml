@@ -4,9 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       dataset_dir:
-        description: 'Directory containing .parquet, .metadata.json, SHA256SUMS, and .LBL'
-        required: true
+        description: 'Repo fixture directory (used when lbl_url is blank)'
+        required: false
         default: 'fixtures/p10_real'
+        type: string
+      lbl_url:
+        description: 'Optional NASA PDS3 .LBL URL to download and convert on the runner (e.g. Pioneer 10 high-res)'
+        required: false
+        default: 'https://pds-ppi.igpp.ucla.edu/data/P10-J-HVM-3-RDR-HIGHRES-V1.0/DATA/P10_HVM_HR_SYS3_ALL.LBL'
+        type: string
+      tab_url:
+        description: 'Optional NASA PDS3 .TAB URL (required if lbl_url is set)'
+        required: false
+        default: 'https://pds-ppi.igpp.ucla.edu/data/P10-J-HVM-3-RDR-HIGHRES-V1.0/DATA/P10_HVM_HR_SYS3_ALL.TAB'
         type: string
       title:
         description: 'Zenodo deposit title (leave blank to auto-generate from .metadata.json)'
@@ -37,18 +47,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Verify dataset artifacts exist
+      - name: Set up Go
+        if: inputs.lbl_url != ''
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Prepare dataset artifacts
+        id: prep
         run: |
-          if [ ! -d "${{ inputs.dataset_dir }}" ]; then
-            echo "Dataset directory not found: ${{ inputs.dataset_dir }}"
-            exit 1
+          if [ -n "${{ inputs.lbl_url }}" ]; then
+            work="/tmp/zenodo_prod_work"
+            mkdir -p "$work"
+            lbl_name=$(basename "${{ inputs.lbl_url }}")
+            tab_name=$(basename "${{ inputs.tab_url }}")
+            base_name=$(echo "${lbl_name%.*}" | tr '[:upper:]' '[:lower:]')
+            source_url="$(dirname "${{ inputs.lbl_url }}")/"
+
+            curl -fsSL -o "${work}/${lbl_name}" "${{ inputs.lbl_url }}"
+            curl -fsSL -o "${work}/${tab_name}" "${{ inputs.tab_url }}"
+
+            CGO_ENABLED=0 go build -o /tmp/pds32pq ./cmd/pds32pq
+            /tmp/pds32pq convert "${work}/${lbl_name}" "${work}/${base_name}.parquet" --source-url "${source_url}"
+            echo "dir=${work}" >> "$GITHUB_OUTPUT"
+          else
+            if [ ! -d "${{ inputs.dataset_dir }}" ]; then
+              echo "Dataset directory not found: ${{ inputs.dataset_dir }}"
+              exit 1
+            fi
+            echo "dir=${{ inputs.dataset_dir }}" >> "$GITHUB_OUTPUT"
           fi
-          ls -lh "${{ inputs.dataset_dir }}"
 
       - name: Upload to Zenodo Production
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
-          DATASET_DIR: ${{ inputs.dataset_dir }}
+          DATASET_DIR: ${{ steps.prep.outputs.dir }}
           MANUAL_TITLE: ${{ inputs.title }}
           DEPOSIT_DESC: ${{ inputs.description }}
           CREATOR_NAME: ${{ inputs.creator_name }}
@@ -79,10 +112,13 @@ jobs:
 
           known_titles = {
               "P10_HVM_JUP_NEAR_ENC_1MIN": "Pioneer 10 Jupiter Near-Encounter HVM 1-Min Summary (Parquet)",
+              "P10_HVM_HR_SYS3_ALL": "Pioneer 10 High-Resolution HVM Magnetometer, System III (Parquet)",
               "P11_HVM_JUP_ENC_1MIN": "Pioneer 11 Jupiter Encounter HVM 1-Min Summary (Parquet)",
               "VG1MAG_1HR_1977_1989": "Voyager 1 Solar Wind Cruise MAG 1-Hour Summary, 1977–1989 (Parquet)",
               "VG2MAG_1HR_1990_2004": "Voyager 2 Solar Wind Cruise MAG 1-Hour Summary, 1990–2004 (Parquet)",
               "2004_FGM_KRTP_1M": "Cassini FGM Saturn Orbit Insertion 1-Min Summary, 2004 KRTP (Parquet)",
+              "GASPRA_SUMM_RTN": "Galileo Asteroid 951 Gaspra Flyby MAG Summary, RTN (Parquet)",
+              "MAGMSOSCIAVG11082_60_V08_TAB": "MESSENGER Mercury Orbit Insertion MAG 60s Summary, 2011 MSO (Parquet)",
           }
 
           meta = {}
