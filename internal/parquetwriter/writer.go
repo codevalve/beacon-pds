@@ -289,5 +289,32 @@ func parsePDSTimestamp(s string) (time.Time, error) {
 			return t.UTC(), nil
 		}
 	}
+
+	// Legacy Fortran/telemetry formatting occasionally rounds 59.999x seconds to :60(.000).
+	if normalized, ok := replaceSecond60(s); ok {
+		for _, layout := range timestampLayouts {
+			if t, err := time.ParseInLocation(layout, normalized, time.UTC); err == nil {
+				return t.UTC().Add(time.Second), nil
+			}
+		}
+	}
+
 	return time.Time{}, fmt.Errorf("unrecognized PDS3 TIME/DATE %q", s)
+}
+
+func replaceSecond60(s string) (string, bool) {
+	// Look for HH:MM:60 (two digits, ':', two digits, ':60') so we don't touch dates.
+	for i := 0; i+8 <= len(s); i++ {
+		if s[i+2] == ':' && s[i+5] == ':' && s[i+6] == '6' && s[i+7] == '0' &&
+			isDigit(s[i]) && isDigit(s[i+1]) && isDigit(s[i+3]) && isDigit(s[i+4]) {
+			if i+8 == len(s) || !isDigit(s[i+8]) {
+				return s[:i+6] + "59" + s[i+8:], true
+			}
+		}
+	}
+	return "", false
+}
+
+func isDigit(b byte) bool {
+	return b >= '0' && b <= '9'
 }

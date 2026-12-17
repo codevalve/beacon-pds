@@ -132,3 +132,23 @@ func TestWriterBadFieldReturnsRowError(t *testing.T) {
 		t.Errorf("unexpected RowError: %+v", re)
 	}
 }
+
+func TestParsePDSTimestampSecond60Rollover(t *testing.T) {
+	t1, err := parsePDSTimestamp("1973-11-25T00:47:60.000")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want1 := time.Date(1973, 11, 25, 0, 48, 0, 0, time.UTC)
+	if !t1.Equal(want1) {
+		t.Errorf("got %v, want %v", t1, want1)
+	}
+
+	t2, err := parsePDSTimestamp("1973-11-30T23:59:60.000")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want2 := time.Date(1973, 12, 1, 0, 0, 0, 0, time.UTC)
+	if !t2.Equal(want2) {
+		t.Errorf("got %v, want %v", t2, want2)
+	}
+}
