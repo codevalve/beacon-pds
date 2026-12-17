@@ -179,28 +179,8 @@ jobs:
                   raw = resp.read().decode("utf-8")
                   return json.loads(raw) if raw else {}
 
-          # Reuse an existing unpublished draft with the same title if a previous upload failed mid-way
-          existing_draft = None
-          for d in api_json(f"{base}/deposit/depositions?size=25"):
-              if not d.get("submitted", False) and (d.get("title") == title or d.get("metadata", {}).get("title") == title):
-                  existing_draft = d
-                  break
-
-          if existing_draft is not None:
-              dep = existing_draft
-              print(f"[{dataset_dir}] Reusing existing unpublished draft ID: {dep['id']}")
-              for fobj in api_json(f"{base}/deposit/depositions/{dep['id']}/files"):
-                  req_del = urllib.request.Request(
-                      f"{base}/deposit/depositions/{dep['id']}/files/{fobj['id']}",
-                      headers=auth_hdr,
-                      method="DELETE",
-                  )
-                  with urllib.request.urlopen(req_del) as del_resp:
-                      del_resp.read()
-              dep = api_json(f"{base}/deposit/depositions/{dep['id']}", method="PUT", body=payload)
-          else:
-              dep = api_json(f"{base}/deposit/depositions", method="POST", body=payload)
-              print(f"[{dataset_dir}] Created Zenodo production deposition ID: {dep['id']}")
+          dep = api_json(f"{base}/deposit/depositions", method="POST", body=payload)
+          print(f"[{dataset_dir}] Created Zenodo production deposition ID: {dep['id']}")
 
           dep_id = dep["id"]
           bucket_url = dep["links"]["bucket"]
