@@ -101,6 +101,34 @@ func TestCLIPDS4DelimitedEndToEnd(t *testing.T) {
 	}
 }
 
+func TestCLIPDS4JunoDelimitedFixture(t *testing.T) {
+	lblxPath := filepath.Join("..", "..", "fixtures", "pds4_delim_real", "wav_2023-364T00-00-00_e-dens-i_v1.0.lblx")
+
+	if err := run([]string{"inspect", lblxPath}); err != nil {
+		t.Fatalf("inspect juno pds4 failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "juno_io.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblxPath,
+		outParquet,
+		"--sidecar",
+	}); err != nil {
+		t.Fatalf("convert juno pds4 failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 16 {
+		t.Fatalf("NumRows = %d, want 16", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)

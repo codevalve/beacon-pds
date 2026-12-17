@@ -83,6 +83,7 @@ Requires Go 1.23+ (`CGO_ENABLED=0` supported for macOS, Linux, and Windows):
 
 ```bash
 CGO_ENABLED=0 go build -o pds32pq ./cmd/pds32pq
+CGO_ENABLED=0 go build -o pds42pq ./cmd/pds42pq
 ```
 
 ### 1. Inspect a PDS3 Label
@@ -135,6 +136,19 @@ FROM 'fixtures/p10_real/p10_hvm_jup_near_enc_1min.parquet'
 LIMIT 5;
 ```
 
+### 4. Convert PDS4 XML Datasets (`pds42pq`)
+`pds42pq` supports both fixed-width **`Table_Character`** (e.g., MAVEN) and delimited **`Table_Delimited`** CSV/TSV/semicolon tables (e.g., Juno):
+
+```bash
+# Inspect and convert a PDS4 Table_Character dataset (MAVEN Mars MAG)
+./pds42pq inspect fixtures/pds4_real/mvn_mag_l2_2014283ss1s_20141010_v01_r01.xml
+./pds42pq convert fixtures/pds4_real/mvn_mag_l2_2014283ss1s_20141010_v01_r01.xml mvn_mag.parquet
+
+# Inspect and convert a PDS4 Table_Delimited dataset (Juno Io Electron Density)
+./pds42pq inspect fixtures/pds4_delim_real/wav_2023-364T00-00-00_e-dens-i_v1.0.lblx
+./pds42pq convert fixtures/pds4_delim_real/wav_2023-364T00-00-00_e-dens-i_v1.0.lblx juno_io.parquet
+```
+
 ---
 
 ## CLI Reference
@@ -172,7 +186,9 @@ Also supports `^TABLE` / `^ASCII_TABLE` record-offset tuples (e.g., `("FILE.TAB"
 `beacon-pds` is structured as a multi-CLI Go module so future PDS tools (such as PDS4 XML converters) can share the same core packages:
 
 * `cmd/pds32pq` — CLI entrypoint for PDS3 ASCII tables → Parquet
+* `cmd/pds42pq` — CLI entrypoint for PDS4 XML (`Table_Character` & `Table_Delimited`) → Parquet
 * `internal/odl` — Zero-dependency pure-Go ODL `.LBL` lexer/parser
+* `internal/pds4` — Pure-Go `encoding/xml` PDS4 label parser
 * `internal/reader` — Streaming fixed-width ASCII reader with strict `RECORD_BYTES` checks
 * `internal/parquetwriter` — Dynamic `parquet-go` schema builder and sentinel normalizer
 * `internal/provenance` — Metadata sidecar & `SHA256SUMS` generator
