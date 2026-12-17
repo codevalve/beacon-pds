@@ -73,3 +73,49 @@ func TestParsePDS4XML(t *testing.T) {
 		t.Errorf("unexpected col[1] description: %q", lbl.Columns[1].Description)
 	}
 }
+
+func TestParsePDS4TableDelimited(t *testing.T) {
+	xmlInput := `<?xml version="1.0" encoding="UTF-8"?>
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1">
+  <Identification_Area>
+    <logical_identifier>urn:nasa:pds:example:data:csv_test</logical_identifier>
+  </Identification_Area>
+  <File_Area_Observational>
+    <File>
+      <file_name>example.csv</file_name>
+    </File>
+    <Table_Delimited>
+      <offset unit="byte">42</offset>
+      <records>5</records>
+      <field_delimiter>Comma</field_delimiter>
+      <Record_Delimited>
+        <Field_Delimited>
+          <name>TIME</name>
+          <field_number>1</field_number>
+          <data_type>ASCII_Date_Time_YMD_UTC</data_type>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>B_MAG</name>
+          <field_number>2</field_number>
+          <data_type>ASCII_Real</data_type>
+          <unit>nT</unit>
+          <Special_Constants>
+            <missing_constant>NaN</missing_constant>
+          </Special_Constants>
+        </Field_Delimited>
+      </Record_Delimited>
+    </Table_Delimited>
+  </File_Area_Observational>
+</Product_Observational>
+`
+	lbl, err := Parse(strings.NewReader(xmlInput))
+	if err != nil {
+		t.Fatalf("Parse() error: %v", err)
+	}
+	if lbl.Delimiter != "," || lbl.TableFile != "example.csv" || lbl.TableOffsetBytes != 42 || lbl.Rows != 5 {
+		t.Fatalf("unexpected delimited label: %+v", lbl)
+	}
+	if len(lbl.Columns) != 2 || lbl.Columns[0].DataType != "TIME" || lbl.Columns[1].MissingConstant != "NaN" {
+		t.Fatalf("unexpected delimited columns: %+v", lbl.Columns)
+	}
+}

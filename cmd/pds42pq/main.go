@@ -80,7 +80,11 @@ func runInspect(args []string) error {
 	if lbl.TableOffsetBytes > 0 {
 		fmt.Printf("OffsetBytes:  %d\n", lbl.TableOffsetBytes)
 	}
-	fmt.Printf("RecordBytes:  %d\n", lbl.RecordBytes)
+	if lbl.Delimiter != "" {
+		fmt.Printf("Delimiter:    %q\n", lbl.Delimiter)
+	} else {
+		fmt.Printf("RecordBytes:  %d\n", lbl.RecordBytes)
+	}
 	if lbl.Rows > 0 {
 		fmt.Printf("DeclaredRows: %d\n", lbl.Rows)
 	}

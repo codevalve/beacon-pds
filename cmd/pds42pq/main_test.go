@@ -42,6 +42,65 @@ func TestCLIPDS4MavenFixture(t *testing.T) {
 	}
 }
 
+func TestCLIPDS4DelimitedEndToEnd(t *testing.T) {
+	dir := t.TempDir()
+	csvPath := filepath.Join(dir, "sample.csv")
+	xmlPath := filepath.Join(dir, "sample.xml")
+	outParquet := filepath.Join(dir, "sample.parquet")
+
+	csvData := "TIME,B_MAG\n2021-01-01T00:00:00Z,12.5\n2021-01-01T00:01:00Z,-999.9\n"
+	if err := os.WriteFile(csvPath, []byte(csvData), 0o644); err != nil {
+		t.Fatalf("write csv: %v", err)
+	}
+
+	xmlData := `<?xml version="1.0" encoding="UTF-8"?>
+<Product_Observational xmlns="http://pds.nasa.gov/pds4/pds/v1">
+  <Identification_Area>
+    <logical_identifier>urn:nasa:pds:test:data:delim</logical_identifier>
+  </Identification_Area>
+  <File_Area_Observational>
+    <File><file_name>sample.csv</file_name></File>
+    <Table_Delimited>
+      <offset unit="byte">11</offset>
+      <records>2</records>
+      <field_delimiter>Comma</field_delimiter>
+      <Record_Delimited>
+        <Field_Delimited>
+          <name>TIME</name>
+          <field_number>1</field_number>
+          <data_type>ASCII_Date_Time_YMD_UTC</data_type>
+        </Field_Delimited>
+        <Field_Delimited>
+          <name>B_MAG</name>
+          <field_number>2</field_number>
+          <data_type>ASCII_Real</data_type>
+          <unit>nT</unit>
+          <Special_Constants><missing_constant>-999.9</missing_constant></Special_Constants>
+        </Field_Delimited>
+      </Record_Delimited>
+    </Table_Delimited>
+  </File_Area_Observational>
+</Product_Observational>`
+	if err := os.WriteFile(xmlPath, []byte(xmlData), 0o644); err != nil {
+		t.Fatalf("write xml: %v", err)
+	}
+
+	if err := run([]string{"inspect", xmlPath}); err != nil {
+		t.Fatalf("inspect delimited failed: %v", err)
+	}
+	if err := run([]string{"convert", xmlPath, outParquet}); err != nil {
+		t.Fatalf("convert delimited failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 2 {
+		t.Fatalf("NumRows = %d, want 2", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)

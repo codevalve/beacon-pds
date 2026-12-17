@@ -23,6 +23,29 @@ type fileAreaObservational struct {
 		FileName string `xml:"file_name"`
 	} `xml:"File"`
 	TableCharacter []tableCharacter `xml:"Table_Character"`
+	TableDelimited []tableDelimited `xml:"Table_Delimited"`
+}
+
+type tableDelimited struct {
+	Offset          int64           `xml:"offset"`
+	Records         int             `xml:"records"`
+	FieldDelimiter  string          `xml:"field_delimiter"`
+	RecordDelimited recordDelimited `xml:"Record_Delimited"`
+}
+
+type recordDelimited struct {
+	Fields []fieldDelimited `xml:"Field_Delimited"`
+}
+
+type fieldDelimited struct {
+	Name             string `xml:"name"`
+	FieldNumber      int    `xml:"field_number"`
+	DataType         string `xml:"data_type"`
+	Unit             string `xml:"unit"`
+	Description      string `xml:"description"`
+	SpecialConstants struct {
+		MissingConstant string `xml:"missing_constant"`
+	} `xml:"Special_Constants"`
 }
 
 type tableCharacter struct {
@@ -67,8 +90,9 @@ func Parse(r io.Reader) (*odl.Label, error) {
 	}
 
 	var (
-		foundFile string
-		foundTbl  *tableCharacter
+		foundFile  string
+		foundTbl   *tableCharacter
+		foundDelim *tableDelimited
 	)
 	for i := range prod.FileAreaObservational {
 		fa := &prod.FileAreaObservational[i]
@@ -77,9 +101,24 @@ func Parse(r io.Reader) (*odl.Label, error) {
 			foundTbl = &fa.TableCharacter[0]
 			break
 		}
+		if len(fa.TableDelimited) > 0 {
+			foundFile = strings.TrimSpace(fa.File.FileName)
+			foundDelim = &fa.TableDelimited[0]
+			break
+		}
 	}
-	if foundTbl == nil {
-		return nil, fmt.Errorf("no Table_Character found in PDS4 XML label")
+	if foundTbl == nil && foundDelim == nil {
+		return nil, fmt.Errorf("no Table_Character or Table_Delimited found in PDS4 XML label")
+	}
+
+	lid := strings.TrimSpace(prod.IdentificationArea.LogicalIdentifier)
+	productID := lid
+	if idx := strings.LastIndex(lid, ":"); idx >= 0 && idx+1 < len(lid) {
+		productID = lid[idx+1:]
+	}
+
+	if foundDelim != nil {
+		return buildDelimitedLabel(foundDelim, foundFile, lid, productID)
 	}
 	if foundTbl.RecordCharacter.RecordLength <= 0 {
 		return nil, fmt.Errorf("missing or invalid Record_Character/record_length (%d)",
@@ -119,12 +158,6 @@ func Parse(r io.Reader) (*odl.Label, error) {
 		})
 	}
 
-	lid := strings.TrimSpace(prod.IdentificationArea.LogicalIdentifier)
-	productID := lid
-	if idx := strings.LastIndex(lid, ":"); idx >= 0 && idx+1 < len(lid) {
-		productID = lid[idx+1:]
-	}
-
 	return &odl.Label{
 		RecordBytes:      foundTbl.RecordCharacter.RecordLength,
 		TableFile:        foundFile,
@@ -135,6 +168,71 @@ func Parse(r io.Reader) (*odl.Label, error) {
 		ProductID:        productID,
 		Columns:          cols,
 	}, nil
+}
+
+func buildDelimitedLabel(tbl *tableDelimited, fileName, lid, productID string) (*odl.Label, error) {
+	if len(tbl.RecordDelimited.Fields) == 0 {
+		return nil, fmt.Errorf("Table_Delimited defines no Field_Delimited entries")
+	}
+	delim, err := mapPDS4Delimiter(tbl.FieldDelimiter)
+	if err != nil {
+		return nil, err
+	}
+
+	seenNames := make(map[string]int, len(tbl.RecordDelimited.Fields))
+	cols := make([]odl.Column, 0, len(tbl.RecordDelimited.Fields))
+	for i, f := range tbl.RecordDelimited.Fields {
+		name := strings.TrimSpace(f.Name)
+		if name == "" {
+			return nil, fmt.Errorf("delimited field %d: missing name", i+1)
+		}
+		seenNames[name]++
+		if seenNames[name] > 1 {
+			name = fmt.Sprintf("%s_%d", name, seenNames[name])
+		}
+		pds3Type, err := mapPDS4Type(f.DataType)
+		if err != nil {
+			return nil, fmt.Errorf("delimited field %q: %w", name, err)
+		}
+		num := f.FieldNumber
+		if num <= 0 {
+			num = i + 1
+		}
+		cols = append(cols, odl.Column{
+			Number:          num,
+			Name:            name,
+			DataType:        pds3Type,
+			Unit:            strings.TrimSpace(f.Unit),
+			MissingConstant: strings.TrimSpace(f.SpecialConstants.MissingConstant),
+			Description:     strings.Join(strings.Fields(f.Description), " "),
+		})
+	}
+
+	return &odl.Label{
+		Delimiter:        delim,
+		TableFile:        fileName,
+		TableStartRecord: 1,
+		TableOffsetBytes: tbl.Offset,
+		Rows:             tbl.Records,
+		DataSetID:        lid,
+		ProductID:        productID,
+		Columns:          cols,
+	}, nil
+}
+
+func mapPDS4Delimiter(d string) (string, error) {
+	switch strings.ToLower(strings.TrimSpace(d)) {
+	case "", "comma":
+		return ",", nil
+	case "horizontal tab", "tab":
+		return "\t", nil
+	case "semicolon":
+		return ";", nil
+	case "vertical bar", "pipe":
+		return "|", nil
+	default:
+		return "", fmt.Errorf("unsupported PDS4 field_delimiter %q", d)
+	}
 }
 
 func mapPDS4Type(pds4Type string) (string, error) {
