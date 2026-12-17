@@ -6,9 +6,9 @@
 
 > **Status: Active Prototype (`v0.2`)** — Built for planetary scientists and heliophysics researchers. Feedback, edge-case `.LBL` files, and dataset requests are welcome!
 
-**`beacon-pds`** is a pure-Go toolkit for unlocking legacy NASA Planetary Data System (PDS3) observations into modern, columnar **Apache Parquet**—with zero Python/conda dependencies, strict fixed-width validation, normalized `null` sentinels, and cryptographic provenance.
+**`beacon-pds`** is a pure-Go toolkit for unlocking legacy and modern NASA Planetary Data System (**PDS3** & **PDS4**) observations into modern, columnar **Apache Parquet**—with zero Python/conda dependencies, strict fixed-width validation, normalized `null` sentinels, and cryptographic provenance.
 
-Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII `.TAB`/`.TXT` pairs into single-file, DuckDB-ready `.parquet` datasets in milliseconds.
+Its CLI tools—**`pds32pq`** (PDS3 ODL `.LBL` + ASCII `.TAB`) and **`pds42pq`** (PDS4 XML + `Table_Character`)—convert archival tables into single-file, DuckDB-ready `.parquet` datasets in milliseconds.
 
 ## Supported Missions
 
@@ -43,6 +43,11 @@ Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII 
       <img src="docs/badges/messenger.svg" width="128" height="128" alt="MESSENGER Supported" /><br />
       <strong>MESSENGER</strong><br />
       <sub>Mercury MSO MAG (PDS3 ASCII)</sub>
+    </td>
+    <td align="center">
+      <img src="docs/badges/maven.svg" width="128" height="128" alt="MAVEN Supported" /><br />
+      <strong>MAVEN</strong><br />
+      <sub>Mars MAG 1s (PDS4 XML)</sub>
     </td>
   </tr>
 </table>
