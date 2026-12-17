@@ -1,0 +1,90 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T19:02:01Z",
+  "source": {
+    "label_file": "VG2MAG_1HR_1990_2004.LBL",
+    "data_file": "VG2MAG_1HR_1990_2004.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/VG2-SW-MAG-4-SUMM-HGCOORDS-1HR-V1.0/DATA/",
+    "data_set_id": "VG2-SW-MAG-4-SUMM-HGCOORDS-1HR-V1.0",
+    "product_id": "VG2MAG_1HR_1990_2004",
+    "record_bytes": 45,
+    "declared_rows": 70613
+  },
+  "stats": {
+    "total_rows": 100,
+    "accepted_rows": 100,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "VG2MAG_1HR_1990_2004.LBL": "0ab29f3fa78f04143bdcf5e7c41caf3b168251956331dea98ebc332217f764a3",
+    "VG2MAG_1HR_1990_2004.TAB": "a1fded83e8414b53465fdf4beffdba1d9b8e307d168e80428bbe3517203fcec1",
+    "vg2mag_1hr_1990_2004_sample.parquet": "21ebdb717cb829f2060979ef0dc3a1069c3c1f99efbd04ce7a319ab9a1c30fba"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "Spacecraft",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 1,
+      "bytes": 1,
+      "unit": "N/A",
+      "description": "S/C identification (Voyager 1 = 1, Voyager 2 = 2)"
+    },
+    {
+      "column_number": 2,
+      "name": "UTC",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 3,
+      "bytes": 11,
+      "unit": "N/A",
+      "description": "Decimal year (i.e. 90.00193787)"
+    },
+    {
+      "column_number": 3,
+      "name": "F1",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 15,
+      "bytes": 7,
+      "unit": "nT",
+      "missing_constant": "999",
+      "description": "The magnetic field strength, F1, computed from high-resolution observations."
+    },
+    {
+      "column_number": 4,
+      "name": "delta",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 23,
+      "bytes": 6,
+      "unit": "DEGREE",
+      "missing_constant": "999",
+      "description": "The elevation angle (degrees) in heliographic coordinates."
+    },
+    {
+      "column_number": 5,
+      "name": "lambda",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 30,
+      "bytes": 6,
+      "unit": "DEGREE",
+      "missing_constant": "999",
+      "description": "The azimuthal angle (degrees) in heliographic coordinates."
+    },
+    {
+      "column_number": 6,
+      "name": "F2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 37,
+      "bytes": 7,
+      "unit": "nT",
+      "missing_constant": "999",
+      "description": "The magnetic field strength, F2, computed from hour averages of the components. The components of B can be computed from F2 and the two angles."
+    }
+  ]
+}
