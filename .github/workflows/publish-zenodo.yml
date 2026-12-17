@@ -13,9 +13,9 @@ on:
         default: 'fixtures/p10_real'
         type: string
       title:
-        description: 'Zenodo deposit title (manual dispatch only)'
-        required: true
-        default: 'Pioneer 10 Jupiter Near-Encounter HVM 1-Min Summary (Parquet)'
+        description: 'Zenodo deposit title (leave blank to auto-generate from .metadata.json)'
+        required: false
+        default: ''
         type: string
       description:
         description: 'Zenodo deposit description'
