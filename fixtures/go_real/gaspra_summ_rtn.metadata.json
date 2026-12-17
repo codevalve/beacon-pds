@@ -1,0 +1,80 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T19:49:25Z",
+  "source": {
+    "label_file": "GASPRA_SUMM_RTN.LBL",
+    "data_file": "GASPRA_SUMM_RTN.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/GO-A-MAG-4-SUMM-GASPRA-SUMMARY-V1.0/DATA/",
+    "data_set_id": "GO-A-MAG-4-SUMM-GASPRA-SUMMARY-V1.0",
+    "product_id": "GASPRA_SUMM_RTN",
+    "record_bytes": 53,
+    "declared_rows": 653
+  },
+  "stats": {
+    "total_rows": 653,
+    "accepted_rows": 653,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "GASPRA_SUMM_RTN.LBL": "d1cd7060d71771c73781e5c1054bd3628f73868da3509cc64d5efa51f0ee0e61",
+    "GASPRA_SUMM_RTN.TAB": "dda0fc2a9b92c20d89fa0bd0ba5ac6819d70ff05c93f38a4e0a942504fa8fda0",
+    "gaspra_summ_rtn.parquet": "706e6ff98be3b290c86c7efe1fa7796da3b098fb51ce982d7a0e288869795c40"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "TIME",
+      "pds_data_type": "TIME",
+      "parquet_type": "TIMESTAMP_MILLIS (UTC)",
+      "start_byte": 1,
+      "bytes": 24,
+      "unit": "N/A",
+      "description": "Spacecraft event time at which the spacecraft sampled the magnetometer instrument memory in order to generate the packetized data. Time is given in PDS format: yyyy-mm-ddThh:mm:ss.sssZ. The individual elements of the time field can be read using the format (i4,4(1x,i2),1x,f6.3) yr, mon, day, hr, min, sec."
+    },
+    {
+      "column_number": 2,
+      "name": "BR",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 26,
+      "bytes": 6,
+      "unit": "nT",
+      "missing_constant": "99.999",
+      "description": "Magnetic field radial component in RTN coordinates \u003cnT\u003e"
+    },
+    {
+      "column_number": 3,
+      "name": "BT",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 33,
+      "bytes": 6,
+      "unit": "nT",
+      "missing_constant": "99.999",
+      "description": "Magnetic field tangential component in RTN coordinates \u003cnT\u003e"
+    },
+    {
+      "column_number": 4,
+      "name": "BN",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 40,
+      "bytes": 6,
+      "unit": "nT",
+      "missing_constant": "99.999",
+      "description": "Magnetic field normal component in RTN coordinates \u003cnT\u003e"
+    },
+    {
+      "column_number": 5,
+      "name": "BMAG",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 47,
+      "bytes": 5,
+      "unit": "nT",
+      "missing_constant": "9.999",
+      "description": "Magnitude |B| of the magnetic field strength \u003cnT\u003e"
+    }
+  ]
+}

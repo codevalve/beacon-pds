@@ -34,6 +34,11 @@ Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII 
       <strong>Cassini</strong><br />
       <sub>FGM Magnetometer (PDS3 ASCII)</sub>
     </td>
+    <td align="center">
+      <img src="docs/badges/galileo.svg" width="128" height="128" alt="Galileo Supported" /><br />
+      <strong>Galileo</strong><br />
+      <sub>MAG Asteroid Flyby (PDS3 ASCII)</sub>
+    </td>
   </tr>
 </table>
 

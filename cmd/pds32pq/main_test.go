@@ -159,6 +159,34 @@ func TestCLICassiniSampleFixture(t *testing.T) {
 	}
 }
 
+func TestCLIGalileoFixture(t *testing.T) {
+	lblPath := filepath.Join("..", "..", "fixtures", "go_real", "GASPRA_SUMM_RTN.LBL")
+
+	if err := run([]string{"inspect", lblPath}); err != nil {
+		t.Fatalf("inspect galileo failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "go_gaspra.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblPath,
+		outParquet,
+		"--sidecar",
+	}); err != nil {
+		t.Fatalf("convert galileo failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 653 {
+		t.Fatalf("NumRows = %d, want 653", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)
