@@ -127,7 +127,10 @@ jobs:
                   put_req = urllib.request.Request(
                       f"{bucket_url}/{p.name}",
                       data=p.read_bytes(),
-                      headers={"Authorization": f"Bearer {token}"},
+                      headers={
+                          "Authorization": f"Bearer {token}",
+                          "Content-Type": "application/octet-stream",
+                      },
                       method="PUT",
                   )
                   with urllib.request.urlopen(put_req) as put_resp:
