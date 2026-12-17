@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run tests
+        run: go test -v ./...
+
+      - name: Build static binaries
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          targets=(
+            "darwin/arm64"
+            "darwin/amd64"
+            "linux/amd64"
+            "linux/arm64"
+            "windows/amd64"
+          )
+
+          for target in "${targets[@]}"; do
+            GOOS="${target%/*}"
+            GOARCH="${target#*/}"
+            ext=""
+            if [ "$GOOS" = "windows" ]; then
+              ext=".exe"
+            fi
+
+            stage="dist/pds32pq_${VERSION}_${GOOS}_${GOARCH}"
+            mkdir -p "$stage"
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+              -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
+              -o "${stage}/pds32pq${ext}" \
+              ./cmd/pds32pq
+
+            cp README.md LICENSE "$stage/"
+
+            if [ "$GOOS" = "windows" ]; then
+              (cd dist && zip -r "pds32pq_${VERSION}_${GOOS}_${GOARCH}.zip" "pds32pq_${VERSION}_${GOOS}_${GOARCH}")
+            else
+              tar -C dist -czf "dist/pds32pq_${VERSION}_${GOOS}_${GOARCH}.tar.gz" "pds32pq_${VERSION}_${GOOS}_${GOARCH}"
+            fi
+            rm -rf "$stage"
+          done
+
+          (cd dist && sha256sum *.tar.gz *.zip > SHA256SUMS)
+
+      - name: Determine prerelease flag
+        id: meta
+        run: |
+          if [[ "${{ github.ref_name }}" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ steps.meta.outputs.prerelease }}
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS

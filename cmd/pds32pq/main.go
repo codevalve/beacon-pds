@@ -15,6 +15,9 @@ import (
 	"github.com/codevalve/beacon-pds/internal/reader"
 )
 
+// version is overridden at release build time via -ldflags "-X main.version=...".
+var version = "0.2.0-dev"
+
 func main() {
 	if err := run(os.Args[1:]); err != nil {
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
@@ -33,6 +36,9 @@ func run(args []string) error {
 		return runInspect(args[1:])
 	case "convert":
 		return runConvert(args[1:])
+	case "version", "-v", "--version":
+		fmt.Printf("pds32pq %s\n", version)
+		return nil
 	case "-h", "--help", "help":
 		printUsage()
 		return nil
@@ -47,7 +53,8 @@ func printUsage() {
 
 Usage:
   pds32pq inspect <input.lbl>
-  pds32pq convert <input.lbl> <output.parquet> [--data path/to/file.tab] [--sidecar] [--rejects path/to/rejects.jsonl] [--source-url url]
+  pds32pq convert <input.lbl> <output.parquet> [--data path/to/file.tab] [--sidecar] [--rejects path/to/rejects.jsonl] [--source-url url] [--max-rows N]
+  pds32pq version
 `)
 }
 

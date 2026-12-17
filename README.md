@@ -26,7 +26,10 @@ Decades of outer-planet and heliophysics observations (Pioneer 10/11, Voyager, a
 
 ## Quick Start
 
-### Build
+### Option A: Download Pre-built Binaries (Recommended)
+Static, zero-dependency binaries (`macOS`, `Linux`, `Windows`) are published on the [GitHub Releases](https://github.com/codevalve/beacon-pds/releases) page with `SHA256SUMS` verification.
+
+### Option B: Build from Source
 Requires Go 1.23+ (`CGO_ENABLED=0` supported for macOS, Linux, and Windows):
 
 ```bash
