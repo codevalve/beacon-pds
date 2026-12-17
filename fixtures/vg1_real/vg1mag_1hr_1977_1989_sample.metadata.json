@@ -1,0 +1,134 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T18:20:58Z",
+  "source": {
+    "label_file": "VG1MAG_1HR_1977_1989.LBL",
+    "data_file": "VG1MAG_1HR_1977_1989.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/VG1-SW-MAG-4-SUMM-HGCOORDS-1HR-V1.0/DATA/",
+    "data_set_id": "VG1-SW-MAG-4-SUMM-HGCOORDS-1HR-V1.0",
+    "product_id": "VG1MAG_1HR_1977_1989",
+    "record_bytes": 79,
+    "declared_rows": 75729
+  },
+  "stats": {
+    "total_rows": 100,
+    "accepted_rows": 100,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "VG1MAG_1HR_1977_1989.LBL": "67e2723b2db62f1bc203a77654a20f1306e1901be2f0ced8c442d6cb4907a9b7",
+    "VG1MAG_1HR_1977_1989.TAB": "ffcf008a4af3c3359e4dcf21ace710f80858b03a6e6634247a97b59338a67226",
+    "vg1mag_1hr_1977_1989_sample.parquet": "d7dc8b8211b2a64d01c24c3b012bd96f04380411b99ef270f19e9e935fcd1272"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "Spacecraft",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 1,
+      "bytes": 1,
+      "unit": "N/A",
+      "description": "S/C identification (Voyager 1 = 1, Voyager 2 = 2)"
+    },
+    {
+      "column_number": 2,
+      "name": "UTC",
+      "pds_data_type": "CHARACTER",
+      "parquet_type": "UTF8",
+      "start_byte": 3,
+      "bytes": 11,
+      "unit": "N/A",
+      "description": "Sample time (UTC) in the format YY DDD HH where YY=year, DDD=day and HH =hour (e.g. 77 248 17)."
+    },
+    {
+      "column_number": 3,
+      "name": "X_IHG",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 13,
+      "bytes": 9,
+      "unit": "AU",
+      "missing_constant": "0.000",
+      "description": "X IHG position component (A.U. - IHG coordinates)"
+    },
+    {
+      "column_number": 4,
+      "name": "Y_IHG",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 23,
+      "bytes": 9,
+      "unit": "AU",
+      "missing_constant": "0.000",
+      "description": "Y IHG position component (A.U. - IHG coordinates)"
+    },
+    {
+      "column_number": 5,
+      "name": "Z_IHG",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 33,
+      "bytes": 9,
+      "unit": "AU",
+      "missing_constant": "0.000",
+      "description": "Z IHG position component (A.U. - IHG coordinates)"
+    },
+    {
+      "column_number": 6,
+      "name": "RANGE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 43,
+      "bytes": 8,
+      "unit": "AU",
+      "missing_constant": "0.000",
+      "description": "Heliocentric range = sqrt(X*X+Y*Y+Z*Z)"
+    },
+    {
+      "column_number": 7,
+      "name": "F1",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 52,
+      "bytes": 7,
+      "unit": "nT",
+      "missing_constant": "0.000",
+      "description": "Field magnitude (nT) ( avg(F2(48sec))"
+    },
+    {
+      "column_number": 8,
+      "name": "F2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 60,
+      "bytes": 7,
+      "unit": "nT",
+      "missing_constant": "0.000",
+      "description": "Field modulus (nT) ( norm (B1,B2,B3) )"
+    },
+    {
+      "column_number": 9,
+      "name": "DELTA",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 68,
+      "bytes": 5,
+      "unit": "DEGREE",
+      "missing_constant": "0.0",
+      "description": "Latitudinal angle (degrees - HG coordinates)"
+    },
+    {
+      "column_number": 10,
+      "name": "LAMBDA",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 74,
+      "bytes": 5,
+      "unit": "DEGREE",
+      "missing_constant": "0.0",
+      "description": "Longitudinal angle (degrees - HG coordinates)"
+    }
+  ]
+}
