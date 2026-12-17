@@ -51,7 +51,11 @@ Its CLI tools—**`pds32pq`** (PDS3 ODL `.LBL` + ASCII `.TAB`) and **`pds42pq`**
       <strong>MAVEN</strong><br />
       <sub>Mars MAG 1s (PDS4 XML)</sub>
     </td>
-    <td align="center" valign="top" width="170"></td>
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/juno.svg" width="112" height="112" alt="Juno Supported" /><br />
+      <strong>Juno</strong><br />
+      <sub>Waves Io e-Dens (PDS4 CSV)</sub>
+    </td>
   </tr>
 </table>
 
