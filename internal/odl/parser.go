@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 )
@@ -37,18 +38,23 @@ type Column struct {
 	Description     string
 }
 
-// ParseFile reads and parses a PDS3 .LBL file from disk.
+// ParseFile reads and parses a PDS3 .LBL file from disk, resolving any
+// ^STRUCTURE format files relative to the label's directory.
 func ParseFile(path string) (*Label, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, fmt.Errorf("open label %q: %w", path, err)
 	}
 	defer f.Close()
-	return Parse(f)
+	return parse(f, filepath.Dir(path))
 }
 
 // Parse reads a PDS3 ODL stream and extracts table dimensions and COLUMN definitions.
 func Parse(r io.Reader) (*Label, error) {
+	return parse(r, "")
+}
+
+func parse(r io.Reader, baseDir string) (*Label, error) {
 	data, err := io.ReadAll(r)
 	if err != nil {
 		return nil, fmt.Errorf("read label: %w", err)
@@ -58,9 +64,11 @@ func Parse(r io.Reader) (*Label, error) {
 	label := &Label{TableStartRecord: 1}
 
 	var (
-		inColumn bool
-		colDepth int
-		curCol   Column
+		inColumn  bool
+		colDepth  int
+		curCol    Column
+		rowBytes  int
+		structRef string
 	)
 
 	lines := splitStatements(cleaned)
@@ -120,6 +128,12 @@ func Parse(r io.Reader) (*Label, error) {
 				return nil, fmt.Errorf("invalid RECORD_BYTES %q: %w", val, err)
 			}
 			label.RecordBytes = n
+		case "ROW_BYTES":
+			n, err := parseInt(val)
+			if err != nil {
+				return nil, fmt.Errorf("invalid ROW_BYTES %q: %w", val, err)
+			}
+			rowBytes = n
 		case "ROWS":
 			n, err := parseInt(val)
 			if err != nil {
@@ -127,12 +141,15 @@ func Parse(r io.Reader) (*Label, error) {
 			}
 			label.Rows = n
 		case "^TABLE", "^ASCII_TABLE":
-			file, startRec, err := parsePointer(val)
+			file, startRec, offsetBytes, err := parsePointer(val)
 			if err != nil {
 				return nil, fmt.Errorf("invalid %s %q: %w", key, val, err)
 			}
 			label.TableFile = file
 			label.TableStartRecord = startRec
+			label.TableOffsetBytes = offsetBytes
+		case "^STRUCTURE":
+			structRef = unquote(val)
 		case "DATA_SET_ID":
 			label.DataSetID = unquote(val)
 		case "PRODUCT_ID":
@@ -147,11 +164,76 @@ func Parse(r io.Reader) (*Label, error) {
 	if inColumn {
 		return nil, fmt.Errorf("unterminated OBJECT = COLUMN block (missing END_OBJECT = COLUMN)")
 	}
+	if label.RecordBytes <= 0 && rowBytes > 0 {
+		label.RecordBytes = rowBytes
+	}
+	if structRef != "" && len(label.Columns) == 0 && baseDir != "" {
+		cols, err := parseStructureColumns(filepath.Join(baseDir, structRef))
+		if err != nil {
+			return nil, fmt.Errorf("load ^STRUCTURE %q: %w", structRef, err)
+		}
+		label.Columns = append(label.Columns, cols...)
+	}
 	if label.RecordBytes <= 0 {
 		return nil, fmt.Errorf("missing or invalid RECORD_BYTES")
 	}
 
 	return label, nil
+}
+
+func parseStructureColumns(path string) ([]Column, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	cleaned := stripComments(string(data))
+	var (
+		cols     []Column
+		inColumn bool
+		colDepth int
+		curCol   Column
+	)
+	for _, stmt := range splitStatements(cleaned) {
+		key, val, ok := splitKV(stmt)
+		if !ok {
+			continue
+		}
+		key = strings.ToUpper(strings.TrimSpace(key))
+		val = strings.TrimSpace(val)
+		switch key {
+		case "OBJECT":
+			if inColumn {
+				colDepth++
+				continue
+			}
+			if strings.EqualFold(val, "COLUMN") {
+				inColumn = true
+				colDepth = 1
+				curCol = Column{}
+			}
+		case "END_OBJECT":
+			if inColumn {
+				colDepth--
+				if colDepth == 0 && (val == "" || strings.EqualFold(val, "COLUMN")) {
+					if err := validateColumn(curCol); err != nil {
+						return nil, fmt.Errorf("column %q: %w", curCol.Name, err)
+					}
+					cols = append(cols, expandColumnItems(curCol)...)
+					inColumn = false
+				}
+			}
+		default:
+			if inColumn && colDepth == 1 {
+				if err := applyColumnField(&curCol, key, val); err != nil {
+					return nil, fmt.Errorf("column %q field %s: %w", curCol.Name, key, err)
+				}
+			}
+		}
+	}
+	if inColumn {
+		return nil, fmt.Errorf("unterminated OBJECT = COLUMN in %q", path)
+	}
+	return cols, nil
 }
 
 func applyColumnField(col *Column, key, val string) error {
@@ -254,12 +336,13 @@ func stripComments(s string) string {
 }
 
 // splitStatements splits ODL text into logical KEY = VALUE statements,
-// keeping multi-line quoted strings intact.
+// keeping multi-line quoted strings and {...} sets intact.
 func splitStatements(s string) []string {
 	var (
-		stmts   []string
-		cur     strings.Builder
-		inQuote bool
+		stmts      []string
+		cur        strings.Builder
+		inQuote    bool
+		braceDepth int
 	)
 
 	s = strings.ReplaceAll(s, "\r\n", "\n")
@@ -270,7 +353,14 @@ func splitStatements(s string) []string {
 			cur.WriteByte(ch)
 			continue
 		}
-		if ch == '\n' && !inQuote {
+		if !inQuote {
+			if ch == '{' {
+				braceDepth++
+			} else if ch == '}' && braceDepth > 0 {
+				braceDepth--
+			}
+		}
+		if ch == '\n' && !inQuote && braceDepth == 0 {
 			if line := strings.TrimSpace(cur.String()); line != "" {
 				stmts = append(stmts, line)
 			}
@@ -338,22 +428,30 @@ func expandColumnItems(col Column) []Column {
 	return out
 }
 
-// parsePointer parses PDS3 pointer values such as "FILE.TAB" or ("FILE.TAB", 12).
-func parsePointer(val string) (string, int, error) {
+// parsePointer parses PDS3 pointer values such as "FILE.TAB", ("FILE.TAB", 12),
+// or ("FILE.TAB", 18070 <BYTES>).
+func parsePointer(val string) (file string, startRecord int, offsetBytes int64, err error) {
 	val = strings.TrimSpace(val)
 	if !strings.HasPrefix(val, "(") {
-		return unquote(val), 1, nil
+		return unquote(val), 1, 0, nil
 	}
 	inner := strings.TrimSuffix(strings.TrimPrefix(val, "("), ")")
 	parts := strings.Split(inner, ",")
 	if len(parts) < 2 {
-		return unquote(parts[0]), 1, nil
+		return unquote(parts[0]), 1, 0, nil
 	}
-	file := unquote(parts[0])
-	recStr := strings.Fields(strings.TrimSpace(parts[1]))[0]
-	rec, err := strconv.Atoi(recStr)
-	if err != nil || rec <= 0 {
-		return "", 0, fmt.Errorf("invalid start record %q", parts[1])
+	file = unquote(parts[0])
+	rest := strings.TrimSpace(parts[1])
+	fields := strings.Fields(rest)
+	if len(fields) == 0 {
+		return file, 1, 0, nil
 	}
-	return file, rec, nil
+	n, err := strconv.ParseInt(fields[0], 10, 64)
+	if err != nil || n <= 0 {
+		return "", 0, 0, fmt.Errorf("invalid pointer offset %q", parts[1])
+	}
+	if strings.Contains(strings.ToUpper(rest), "<BYTES>") {
+		return file, 1, n - 1, nil
+	}
+	return file, int(n), 0, nil
 }

@@ -116,3 +116,29 @@ func TestUnquoteSingleAndDouble(t *testing.T) {
 		t.Errorf("unquote double = %q, want NANOTESLA", got)
 	}
 }
+
+func TestParseRowBytesAndBytesPointer(t *testing.T) {
+	input := `PDS_VERSION_ID = PDS3
+DATA_SET_ID = {"DS-1",
+               "DS-2"}
+RECORD_TYPE = STREAM
+^TABLE = ("DATA.STS", 18070 <BYTES>)
+OBJECT = TABLE
+  ROW_BYTES = 111
+  OBJECT = COLUMN
+    NAME = "VAL"
+    DATA_TYPE = ASCII_REAL
+    START_BYTE = 1
+    BYTES = 10
+  END_OBJECT = COLUMN
+END_OBJECT = TABLE
+END
+`
+	lbl, err := Parse(strings.NewReader(input))
+	if err != nil {
+		t.Fatalf("Parse() error: %v", err)
+	}
+	if lbl.RecordBytes != 111 || lbl.TableOffsetBytes != 18069 || lbl.TableStartRecord != 1 {
+		t.Fatalf("unexpected label: %+v", lbl)
+	}
+}
