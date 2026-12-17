@@ -1,0 +1,170 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T19:50:55Z",
+  "source": {
+    "label_file": "MAGMSOSCIAVG11082_60_V08.LBL",
+    "data_file": "MAGMSOSCIAVG11082_60_V08.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/MESS-E_V_H_SW-MAG-4-SUMM-CALIBRATED-V1.0/DATA/MSO/2011/060_090_MAR/",
+    "data_set_id": "MESS-E/V/H/SW-MAG-4-SUMM-CALIBRATED-V1.0",
+    "product_id": "MAGMSOSCIAVG11082_60_V08_TAB",
+    "record_bytes": 155,
+    "declared_rows": 504
+  },
+  "stats": {
+    "total_rows": 504,
+    "accepted_rows": 504,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "MAGMSOSCIAVG11082_60_V08.LBL": "c9229a486b144364479cddff17507296120732524e52354df5626209fac512fb",
+    "MAGMSOSCIAVG11082_60_V08.TAB": "6b5e32e4ccfcdc7e3af6bff16e868fad3557c35edb0b80930067582770c229f6",
+    "magmsosciavg11082_60_v08.parquet": "bcf5d3457f66866992c1439c17761f8039e0cefedaa5855bcaf6c40e3f2f86bd"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "YEAR",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 1,
+      "bytes": 4,
+      "description": "UTC year associated with the center time of the averaging interval for the magnetic field samples Bx, By, Bz in each record."
+    },
+    {
+      "column_number": 2,
+      "name": "DAY_OF_YEAR",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 6,
+      "bytes": 3,
+      "description": "UTC day of year associated with the center time of the averaging interval for the magnetic field samples Bx,By,Bz in each record."
+    },
+    {
+      "column_number": 3,
+      "name": "HOUR",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 10,
+      "bytes": 2,
+      "description": "UTC hour associated with the center time of the averaging interval for the magnetic field samples Bx, By, Bz in each record."
+    },
+    {
+      "column_number": 4,
+      "name": "MINUTE",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 13,
+      "bytes": 2,
+      "description": "UTC minute associated with the center time of the averaging interval for the magnetic field samples Bx, By, Bz in each record."
+    },
+    {
+      "column_number": 5,
+      "name": "SECOND",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 16,
+      "bytes": 6,
+      "description": "UTC second associated with the center time of the averaging interval for the magnetic field samples Bx, By, Bz in each record."
+    },
+    {
+      "column_number": 6,
+      "name": "TIME_TAG",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 23,
+      "bytes": 13,
+      "description": "A derived value for the timetag associated with the center time of the averaging interval of the Bx,By,Bz samples in each record. The derived value is created by the following formula: MET + 0.05 * delta_ts + (dt_sample)*(I-1) - latency. MET is the mission elapsed time for the entire science packet. delta_ts is the delta time in seconds between the MET and the first sample in the downloaded science packet. dt_sample is the time between samples in seconds and given by dt_sample = 1/sample_rate where sample_rate is the reported sample rate in samples per second. I is the incremental counter for each data sample in the science packet. I=1 is the first sample in the packet. Latency is the sample rate-dependent delay of the time stamp recording relative to the actual time of observation."
+    },
+    {
+      "column_number": 7,
+      "name": "NAVG",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 37,
+      "bytes": 6,
+      "description": "Number of samples in averaging interval."
+    },
+    {
+      "column_number": 8,
+      "name": "X_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 44,
+      "bytes": 14,
+      "description": "Average X position in Mercury solar orbital (MSO) coordinates in units of kilometers."
+    },
+    {
+      "column_number": 9,
+      "name": "Y_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 59,
+      "bytes": 14,
+      "description": "Average Y position in Mercury solar orbital (MSO) coordinates in units of kilometers."
+    },
+    {
+      "column_number": 10,
+      "name": "Z_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 74,
+      "bytes": 14,
+      "description": "Average Z position in Mercury solar orbital (MSO) coordinates in units of kilometers."
+    },
+    {
+      "column_number": 11,
+      "name": "BX_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 89,
+      "bytes": 10,
+      "description": "Average X axis magnetic field value in Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+    },
+    {
+      "column_number": 12,
+      "name": "BY_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 100,
+      "bytes": 10,
+      "description": "Average Y axis magnetic field value in Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+    },
+    {
+      "column_number": 13,
+      "name": "BZ_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 111,
+      "bytes": 10,
+      "description": "Average Z axis magnetic field value in Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+    },
+    {
+      "column_number": 14,
+      "name": "DBX_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 122,
+      "bytes": 10,
+      "description": "Standard deviation of X axis magnetic field values in Mercury solar orbital (MSO) coordinates and units of nano-Tesla."
+    },
+    {
+      "column_number": 15,
+      "name": "DBY_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 133,
+      "bytes": 10,
+      "description": "Standard deviation of Y axis magnetic field values in Mercury solar orbital (MSO) coordinates and units of nano-Tesla."
+    },
+    {
+      "column_number": 16,
+      "name": "DBZ_MSO",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 144,
+      "bytes": 10,
+      "description": "Standard deviation of Z axis magnetic field values in Mercury solar orbital (MSO) coordinates and units of nano-Tesla."
+    }
+  ]
+}

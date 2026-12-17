@@ -84,6 +84,7 @@ jobs:
               "VG2MAG_1HR_1990_2004": "Voyager 2 Solar Wind Cruise MAG 1-Hour Summary, 1990–2004 (Parquet)",
               "2004_FGM_KRTP_1M": "Cassini FGM Saturn Orbit Insertion 1-Min Summary, 2004 KRTP (Parquet)",
               "GASPRA_SUMM_RTN": "Galileo Asteroid 951 Gaspra Flyby MAG Summary, RTN (Parquet)",
+              "MAGMSOSCIAVG11082_60_V08_TAB": "MESSENGER Mercury Orbit Insertion MAG 60s Summary, 2011 MSO (Parquet)",
           }
 
           def build_title_and_desc(dataset_dir, files, event_name):

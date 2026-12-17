@@ -1,0 +1,252 @@
+PDS_VERSION_ID                 = PDS3
+
+/*** FILE FORMAT ***/
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 155
+FILE_RECORDS                   = 504
+^TABLE                         = "MAGMSOSCIAVG11082_60_V08.TAB"
+
+/*** GENERAL DATA DESCRIPTION PARAMETERS ***/
+DATA_SET_ID                    = "MESS-E/V/H/SW-MAG-4-SUMM-CALIBRATED-V1.0"
+INSTRUMENT_HOST_NAME           = "MESSENGER"
+INSTRUMENT_NAME                = "MAGNETOMETER"
+INSTRUMENT_ID                  = "MAG"
+PRODUCT_ID                     = "MAGMSOSCIAVG11082_60_V08_TAB"
+SOURCE_PRODUCT_ID              = "MAGMSOSCI11082_V08.TAB"
+PRODUCT_VERSION_ID             = "V08"
+PRODUCT_CREATION_TIME          = 2016-03-03T11:31:10
+PRODUCT_TYPE                   = "RDR"
+STANDARD_DATA_PRODUCT_ID       = "MAGMSOSCIAVG"
+SOFTWARE_NAME                  = "MSGR_MAG_CDR2RDR"
+SOFTWARE_VERSION_ID            = "2.0"
+
+MISSION_PHASE_NAME             = "MERCURY ORBIT"
+TARGET_NAME                    = "MERCURY"
+START_TIME                     = 2011-03-23T15:36:40.610
+STOP_TIME                      = 2011-03-24T00:00:03.277
+SPACECRAFT_CLOCK_START_COUNT   = "1/209382068.942"
+SPACECRAFT_CLOCK_STOP_COUNT    = "1/209412271.608"
+
+OBJECT                         = TABLE
+  COLUMNS                      = 16
+  INTERCHANGE_FORMAT           = ASCII
+  ROW_BYTES                    = 155
+  ROWS                         = 504
+  DESCRIPTION                  = "
+    The table contains the timetags, spacecraft position, and 3-axis 
+    calibrated samples of the magnetic field in Mercury solar orbital (MSO)
+    coordinates in units of nano-Tesla. The data represent averages from MAG
+    science packets over the interval given in the file name in units of
+    seconds generated on a given day. START_TIME and STOP_TIME correspond to
+    the TIME_TAG values of the first row and last row in the table,
+    respectively."
+
+  NOTE                         = "
+    Release Notes for MAGMSOSCIAVG11082_60_V08.TAB
+    
+    MSGR_MAG_CDR2RDR Software Version: 2.0
+    
+    CDR Data File: MAGMSOSCI11082_V08.TAB.gz
+    
+    Data Quality (SHC):
+    223
+  "
+  
+  OBJECT                       = COLUMN
+    NAME                       = YEAR
+    COLUMN_NUMBER              = 1
+    START_BYTE                 = 1
+    BYTES                      = 4
+    DATA_TYPE                  = ASCII_INTEGER
+    FORMAT                     = "I4"
+    DESCRIPTION                = "UTC year associated with the center time 
+      of the averaging interval for the magnetic field samples Bx, By, Bz in 
+      each record."
+  END_OBJECT = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = DAY_OF_YEAR
+    COLUMN_NUMBER              = 2
+    START_BYTE                 = 6
+    BYTES                      = 3
+    DATA_TYPE                  = ASCII_INTEGER
+    FORMAT                     = "I3"
+    DESCRIPTION                = "UTC day of year associated with the center
+      time of the averaging interval for the magnetic field samples Bx,By,Bz
+      in each record."
+  END_OBJECT = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = HOUR
+    COLUMN_NUMBER              = 3
+    START_BYTE                 = 10
+    BYTES                      = 2
+    DATA_TYPE                  = ASCII_INTEGER
+    FORMAT                     = "I2"
+    DESCRIPTION                = "UTC hour associated with the center time 
+      of the averaging interval for the magnetic field samples Bx, By, Bz in 
+      each record."
+  END_OBJECT = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = MINUTE
+    COLUMN_NUMBER              = 4
+    START_BYTE                 = 13
+    BYTES                      = 2
+    DATA_TYPE                  = ASCII_INTEGER
+    FORMAT                     = "I2"
+    DESCRIPTION                = "UTC minute associated with the center time
+      of the averaging interval for the magnetic field samples Bx, By, Bz in
+      each record."
+  END_OBJECT = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = SECOND
+    COLUMN_NUMBER              = 5
+    START_BYTE                 = 16
+    BYTES                      = 6
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F6.3"
+    DESCRIPTION                = "UTC second associated with the center time
+      of the averaging interval for the magnetic field samples Bx, By, Bz in
+      each record."
+  END_OBJECT = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = TIME_TAG
+    COLUMN_NUMBER              = 6
+    START_BYTE                 = 23
+    BYTES                      = 13
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F13.3"
+    DESCRIPTION                = "A derived value for the timetag associated
+      with the center time of the averaging interval of the Bx,By,Bz samples
+      in each record. The derived value is created by the following formula:
+           MET + 0.05 * delta_ts + (dt_sample)*(I-1) - latency. 
+           MET is the mission elapsed time for the entire science packet.
+           delta_ts is the delta time in seconds between the MET and
+           the first sample in the downloaded science packet.
+           dt_sample is the time between samples in seconds and given by 
+           dt_sample = 1/sample_rate where sample_rate is the reported 
+           sample rate in samples per second.
+           I is the incremental counter for each data sample in the
+           science packet. I=1 is the first sample in the packet. 
+           Latency is the sample rate-dependent delay of the time stamp 
+           recording relative to the actual time of observation.
+    "
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN                                      
+    NAME                       = NAVG
+    COLUMN_NUMBER              = 7                                           
+    START_BYTE                 = 37                                          
+    BYTES                      = 6                                           
+    DATA_TYPE                  = ASCII_INTEGER                             
+    FORMAT                     = "I6"                                      
+    DESCRIPTION                = "Number of samples in averaging interval."  
+  END_OBJECT                   = COLUMN                                      
+                                                                             
+  OBJECT                       = COLUMN
+    NAME                       = X_MSO
+    COLUMN_NUMBER              = 8
+    START_BYTE                 = 44
+    BYTES                      = 14
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F14.3"
+    DESCRIPTION                = "Average X position in Mercury solar orbital
+      (MSO) coordinates in units of kilometers."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = Y_MSO
+    COLUMN_NUMBER              = 9
+    START_BYTE                 = 59
+    BYTES                      = 14
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F14.3"
+    DESCRIPTION                = "Average Y position in Mercury solar orbital
+      (MSO) coordinates in units of kilometers."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = Z_MSO
+    COLUMN_NUMBER              = 10
+    START_BYTE                 = 74
+    BYTES                      = 14
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F14.3"
+    DESCRIPTION                = "Average Z position in Mercury solar orbital
+      (MSO) coordinates in units of kilometers."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = BX_MSO
+    COLUMN_NUMBER              = 11
+    START_BYTE                 = 89
+    BYTES                      = 10
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F10.3"
+    DESCRIPTION                = "Average X axis magnetic field value in 
+      Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = BY_MSO
+    COLUMN_NUMBER              = 12
+    START_BYTE                 = 100
+    BYTES                      = 10
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F10.3"
+    DESCRIPTION                = "Average Y axis magnetic field value in 
+      Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN
+    NAME                       = BZ_MSO
+    COLUMN_NUMBER              = 13
+    START_BYTE                 = 111
+    BYTES                      = 10
+    DATA_TYPE                  = ASCII_REAL
+    FORMAT                     = "F10.3"
+    DESCRIPTION                = "Average Z axis magnetic field value in 
+      Mercury solar orbital (MSO) coordinates in units of nano-Tesla."
+  END_OBJECT                   = COLUMN
+
+  OBJECT                       = COLUMN                                      
+    NAME                       = DBX_MSO
+    COLUMN_NUMBER              = 14                                          
+    START_BYTE                 = 122                                         
+    BYTES                      = 10                                          
+    DATA_TYPE                  = ASCII_REAL                                  
+    FORMAT                     = "F10.3"                                     
+    DESCRIPTION                = "Standard deviation of X axis magnetic field
+      values in Mercury solar orbital (MSO) coordinates and units of 
+      nano-Tesla."                                              
+  END_OBJECT                   = COLUMN                                      
+
+  OBJECT                       = COLUMN                                      
+    NAME                       = DBY_MSO
+    COLUMN_NUMBER              = 15                                          
+    START_BYTE                 = 133                                         
+    BYTES                      = 10                                          
+    DATA_TYPE                  = ASCII_REAL                                  
+    FORMAT                     = "F10.3"                                     
+    DESCRIPTION                = "Standard deviation of Y axis magnetic field
+      values in Mercury solar orbital (MSO) coordinates and units of 
+      nano-Tesla."                                              
+  END_OBJECT                   = COLUMN                                      
+
+  OBJECT                       = COLUMN                                      
+    NAME                       = DBZ_MSO
+    COLUMN_NUMBER              = 16                                          
+    START_BYTE                 = 144                                          
+    BYTES                      = 10                                          
+    DATA_TYPE                  = ASCII_REAL                                  
+    FORMAT                     = "F10.3"                                     
+    DESCRIPTION                = "Standard deviation of Z axis magnetic field
+      values in Mercury solar orbital (MSO) coordinates and units of 
+      nano-Tesla."                                              
+  END_OBJECT                   = COLUMN                                      
+
+END_OBJECT                     = TABLE
+END

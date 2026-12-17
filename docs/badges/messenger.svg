@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="MESSENGER Supported Mission Badge">
+  <defs>
+    <clipPath id="mess-inner">
+      <circle cx="70" cy="70" r="58"/>
+    </clipPath>
+    <path id="mess-top-arc" d="M 22,70 A 48,48 0 0,1 118,70"/>
+  </defs>
+
+  <!-- Outer patch border -->
+  <circle cx="70" cy="70" r="66" fill="#0B162C" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="70" cy="70" r="60" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45"/>
+
+  <!-- Inner space scene -->
+  <g clip-path="url(#mess-inner)">
+    <rect x="0" y="0" width="140" height="140" fill="#0B162C"/>
+    <!-- Stars -->
+    <circle cx="30" cy="48" r="1.1" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="107" cy="46" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="40" cy="94" r="0.9" fill="#7DD3FC" opacity="0.75"/>
+    <circle cx="106" cy="90" r="1.0" fill="#FFFFFF" opacity="0.7"/>
+
+    <!-- Mercury -->
+    <circle cx="70" cy="72" r="20" fill="#9CA3AF" stroke="#D1D5DB" stroke-width="1"/>
+    <circle cx="63" cy="67" r="3.5" fill="#6B7280"/>
+    <circle cx="77" cy="76" r="2.5" fill="#6B7280"/>
+    <circle cx="67" cy="81" r="2.0" fill="#6B7280"/>
+
+    <!-- Magnetosphere / polar orbit arc -->
+    <ellipse cx="70" cy="72" rx="28" ry="11" transform="rotate(-30 70 72)" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Curved mission title -->
+  <text fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">
+    <textPath href="#mess-top-arc" startOffset="50%" text-anchor="middle">MESSENGER</textPath>
+  </text>
+
+  <!-- Supported pill -->
+  <rect x="33" y="103" width="74" height="17" rx="8.5" fill="#163052" stroke="#4ADE80" stroke-width="1.2"/>
+  <text x="70" y="114.5" fill="#4ADE80" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2" text-anchor="middle">SUPPORTED</text>
+</svg>
