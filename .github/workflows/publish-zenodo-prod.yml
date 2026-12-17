@@ -1,0 +1,192 @@
+name: Publish Dataset to Zenodo (Production)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_dir:
+        description: 'Directory containing .parquet, .metadata.json, SHA256SUMS, and .LBL'
+        required: true
+        default: 'fixtures/p10_real'
+        type: string
+      title:
+        description: 'Zenodo deposit title (leave blank to auto-generate from .metadata.json)'
+        required: false
+        default: ''
+        type: string
+      description:
+        description: 'Zenodo deposit description'
+        required: true
+        default: 'NASA PDS3 observations converted to Apache Parquet via beacon-pds (pds32pq), including provenance sidecar and SHA256SUMS.'
+        type: string
+      creator_name:
+        description: 'Creator / publisher name'
+        required: true
+        default: 'CodeValve'
+        type: string
+      publish:
+        description: 'Publish deposit and mint permanent DOI (false = create draft only)'
+        required: true
+        default: false
+        type: boolean
+
+jobs:
+  publish-zenodo-prod:
+    runs-on: ubuntu-latest
+    environment: zenodo.org
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify dataset artifacts exist
+        run: |
+          if [ ! -d "${{ inputs.dataset_dir }}" ]; then
+            echo "Dataset directory not found: ${{ inputs.dataset_dir }}"
+            exit 1
+          fi
+          ls -lh "${{ inputs.dataset_dir }}"
+
+      - name: Upload to Zenodo Production
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          DATASET_DIR: ${{ inputs.dataset_dir }}
+          MANUAL_TITLE: ${{ inputs.title }}
+          DEPOSIT_DESC: ${{ inputs.description }}
+          CREATOR_NAME: ${{ inputs.creator_name }}
+          DO_PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import urllib.request
+
+          base = "https://zenodo.org/api"
+          token = os.environ["ZENODO_TOKEN"]
+          if not token:
+              raise SystemExit("ZENODO_TOKEN secret is empty in zenodo.org environment")
+
+          dataset_dir = pathlib.Path(os.environ["DATASET_DIR"])
+          allowed_exts = (".parquet", ".metadata.json", ".lbl")
+          files_to_upload = [
+              p for p in sorted(dataset_dir.iterdir())
+              if p.is_file() and (
+                  p.name.lower() == "sha256sums"
+                  or any(p.name.lower().endswith(ext) for ext in allowed_exts)
+              )
+          ]
+          if not any(p.name.lower().endswith(".parquet") for p in files_to_upload):
+              raise SystemExit(f"No .parquet file found in {dataset_dir}")
+
+          known_titles = {
+              "P10_HVM_JUP_NEAR_ENC_1MIN": "Pioneer 10 Jupiter Near-Encounter HVM 1-Min Summary (Parquet)",
+              "P11_HVM_JUP_ENC_1MIN": "Pioneer 11 Jupiter Encounter HVM 1-Min Summary (Parquet)",
+              "VG1MAG_1HR_1977_1989": "Voyager 1 Solar Wind Cruise MAG 1-Hour Summary, 1977–1989 (Parquet)",
+              "VG2MAG_1HR_1990_2004": "Voyager 2 Solar Wind Cruise MAG 1-Hour Summary, 1990–2004 (Parquet)",
+              "2004_FGM_KRTP_1M": "Cassini FGM Saturn Orbit Insertion 1-Min Summary, 2004 KRTP (Parquet)",
+          }
+
+          meta = {}
+          for f in files_to_upload:
+              if f.name.endswith(".metadata.json"):
+                  meta = json.loads(f.read_text(encoding="utf-8"))
+                  break
+
+          src = meta.get("source", {})
+          stats = meta.get("stats", {})
+          product_id = src.get("product_id", dataset_dir.name)
+          dataset_id = src.get("data_set_id", "")
+          coord = src.get("coordinate_system", "")
+          source_url = src.get("source_url", "")
+          rows = stats.get("accepted_rows", 0)
+
+          if os.environ.get("MANUAL_TITLE"):
+              title = os.environ["MANUAL_TITLE"]
+          elif product_id in known_titles:
+              title = known_titles[product_id]
+          elif dataset_id:
+              title = f"{product_id.replace('_', ' ')} ({dataset_id}) (Parquet)"
+          else:
+              title = f"{dataset_dir.name.replace('_', ' ')} (Parquet)"
+
+          desc = os.environ["DEPOSIT_DESC"]
+          if meta:
+              parts = [desc, "", f"**NASA PDS3 Data Set ID:** `{dataset_id}`"]
+              if product_id:
+                  parts.append(f"**Product ID:** `{product_id}`")
+              if coord:
+                  parts.append(f"**Coordinate System:** `{coord}`")
+              if rows:
+                  parts.append(f"**Rows Converted:** {rows:,}")
+              if source_url:
+                  parts.append(f"**Upstream Source:** {source_url}")
+              desc = "\n".join(parts)
+
+          auth_hdr = {"Authorization": f"Bearer {token}"}
+          json_hdr = {**auth_hdr, "Content-Type": "application/json"}
+          payload = {
+              "metadata": {
+                  "title": title,
+                  "upload_type": "dataset",
+                  "description": desc,
+                  "creators": [{"name": os.environ["CREATOR_NAME"]}],
+                  "access_right": "open",
+                  "license": "cc-zero",
+              }
+          }
+
+          req = urllib.request.Request(
+              f"{base}/deposit/depositions",
+              data=json.dumps(payload).encode("utf-8"),
+              headers=json_hdr,
+              method="POST",
+          )
+          with urllib.request.urlopen(req) as resp:
+              dep = json.loads(resp.read().decode("utf-8"))
+
+          dep_id = dep["id"]
+          bucket_url = dep["links"]["bucket"]
+          print(f"[{dataset_dir}] Created Zenodo production deposition ID: {dep_id}")
+
+          uploaded_parquets = []
+          for p in files_to_upload:
+              print(f"  Uploading {p.name} ({p.stat().st_size} bytes)...")
+              put_req = urllib.request.Request(
+                  f"{bucket_url}/{p.name}",
+                  data=p.read_bytes(),
+                  headers={**auth_hdr, "Content-Type": "application/octet-stream"},
+                  method="PUT",
+              )
+              with urllib.request.urlopen(put_req) as put_resp:
+                  put_resp.read()
+              if p.name.lower().endswith(".parquet"):
+                  uploaded_parquets.append(p.name)
+
+          record_url = f"https://zenodo.org/deposit/{dep_id}"
+          doi = "(draft - not published)"
+          if str(os.environ["DO_PUBLISH"]).lower() == "true":
+              pub_req = urllib.request.Request(
+                  f"{base}/deposit/depositions/{dep_id}/actions/publish",
+                  data=b"",
+                  headers=auth_hdr,
+                  method="POST",
+              )
+              with urllib.request.urlopen(pub_req) as pub_resp:
+                  pub = json.loads(pub_resp.read().decode("utf-8"))
+              record_url = f"https://zenodo.org/records/{dep_id}"
+              doi = pub.get("doi", "(pending)")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write(f"## Zenodo Production Deposit: `{dataset_dir}`\n\n")
+                  sf.write(f"- **Record:** {record_url}\n")
+                  sf.write(f"- **DOI:** `{doi}`\n\n")
+                  for pq in uploaded_parquets:
+                      dl_url = f"https://zenodo.org/records/{dep_id}/files/{pq}?download=1"
+                      sf.write(f"### DuckDB Query (`{pq}`)\n")
+                      sf.write("```sql\n")
+                      sf.write("INSTALL httpfs; LOAD httpfs;\n")
+                      sf.write("SET unsafe_disable_etag_checks = true;\n")
+                      sf.write(f"SELECT * FROM '{dl_url}' LIMIT 5;\n")
+                      sf.write("```\n\n")
+          PY
