@@ -1,0 +1,135 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T19:08:18Z",
+  "source": {
+    "label_file": "2004_FGM_KRTP_1M.LBL",
+    "data_file": "2004_FGM_KRTP_1M.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/CO-E_SW_J_S-MAG-4-SUMM-1MINAVG-V2.1/DATA/2004/",
+    "data_set_id": "CO-E/SW/J/S-MAG-4-SUMM-1MINAVG-V2.1",
+    "product_id": "2004_FGM_KRTP_1M",
+    "record_bytes": 96,
+    "declared_rows": 312259
+  },
+  "stats": {
+    "total_rows": 100,
+    "accepted_rows": 100,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "2004_FGM_KRTP_1M.LBL": "3a30615d1fd428d4c375ead2e26f334d046eb721cead4c512ade47aa2ccb1e56",
+    "2004_FGM_KRTP_1M.TAB": "7315de11c9ee4dcb10b3f0c12707493bfb964ad39ffd0697de73343519317de1",
+    "2004_fgm_krtp_1m_sample.parquet": "810565b66785077181128499d75abccb20533e8b3662ec0e1a506acc8073a1cd"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "TIME",
+      "pds_data_type": "TIME",
+      "parquet_type": "TIMESTAMP_MILLIS (UTC)",
+      "start_byte": 1,
+      "bytes": 19,
+      "unit": "N/A",
+      "description": "Spacecraft event time of the sample."
+    },
+    {
+      "column_number": 2,
+      "name": "BR",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 21,
+      "bytes": 10,
+      "unit": "nT",
+      "missing_constant": "99999.999",
+      "description": "KRTP radial (r) component of the magnetic-field in nT. R is along the Saturn to spacecraft line, positive away from Saturn."
+    },
+    {
+      "column_number": 3,
+      "name": "BTHETA",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 32,
+      "bytes": 10,
+      "unit": "nT",
+      "missing_constant": "99999.999",
+      "description": "KRTP southward (theta) component of the magnetic field in nT. Theta completes the right handed set (Phi x R) and is positive southward."
+    },
+    {
+      "column_number": 4,
+      "name": "BPHI",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 43,
+      "bytes": 10,
+      "unit": "nT",
+      "missing_constant": "99999.999",
+      "description": "KRTP azimuthal (phi) component of the magnetic field in nT. Phi is parallel to Saturn's equator, perpendicular to the Saturn-spacecraft line (Omega x R)."
+    },
+    {
+      "column_number": 5,
+      "name": "BTOTAL",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 54,
+      "bytes": 10,
+      "unit": "nT",
+      "missing_constant": "99999.999",
+      "description": "Average of the magnetic field magnitudes in nT."
+    },
+    {
+      "column_number": 6,
+      "name": "RANGE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 65,
+      "bytes": 8,
+      "unit": "SATURN RADII",
+      "missing_constant": "999.9999",
+      "description": "Range from Saturn center of mass to the spacecraft in units of Rs = 60268 km."
+    },
+    {
+      "column_number": 7,
+      "name": "LATITUDE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 74,
+      "bytes": 6,
+      "unit": "DEGREE",
+      "missing_constant": "999.99",
+      "description": "Planetographic latitude of the spacecraft in degrees."
+    },
+    {
+      "column_number": 8,
+      "name": "EAST LONGITUDE",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 81,
+      "bytes": 6,
+      "unit": "DEGREE",
+      "missing_constant": "999.99",
+      "description": "Planetographic east longitude of the spacecraft in degrees."
+    },
+    {
+      "column_number": 9,
+      "name": "LOCAL HOUR",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 88,
+      "bytes": 4,
+      "unit": "HOURS",
+      "missing_constant": "99.9",
+      "description": "Angle between the observer's (Cassini) sub-Saturn meridian and the anti-sunward meridian, measured in Saturn's equatorial plane in the direction of planetary rotation. The local hour angle is converted to a decimal hour (one hour equal to fifteen degrees longitude). The sun meridian is defined to be noon (12.000), with midnight (0.000) opposite it. Dawn (6.000) and dusk (18.000) are where the sun rises and sets according to the planet's rotation."
+    },
+    {
+      "column_number": 10,
+      "name": "NPTS",
+      "pds_data_type": "ASCII_INTEGER",
+      "parquet_type": "INT64",
+      "start_byte": 93,
+      "bytes": 2,
+      "unit": "N/A",
+      "missing_constant": "-1",
+      "description": "Number of points in the average."
+    }
+  ]
+}

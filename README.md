@@ -29,6 +29,11 @@ Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII 
       <strong>Voyager 1 &amp; 2</strong><br />
       <sub>Cruise Magnetometer (PDS3 ASCII)</sub>
     </td>
+    <td align="center">
+      <img src="docs/badges/cassini.svg" width="128" height="128" alt="Cassini Supported" /><br />
+      <strong>Cassini</strong><br />
+      <sub>FGM Magnetometer (PDS3 ASCII)</sub>
+    </td>
   </tr>
 </table>
 
