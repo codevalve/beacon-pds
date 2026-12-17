@@ -11,9 +11,10 @@ import (
 // Label represents the parsed metadata from a PDS3 ODL .LBL or PDS4 XML label.
 type Label struct {
 	RecordBytes      int
+	Delimiter        string // Non-empty for delimited tables (e.g. ",", "\t")
 	TableFile        string // Parsed from ^TABLE if present (e.g. "P10_MAG.TAB")
 	TableStartRecord int    // 1-indexed starting record from ^TABLE tuple, default 1
-	TableOffsetBytes int64  // Optional byte offset before record 1 (used by PDS4 Table_Character)
+	TableOffsetBytes int64  // Optional byte offset before record 1 (used by PDS4 Table_Character / Table_Delimited)
 	Rows             int
 	DataSetID        string
 	ProductID        string

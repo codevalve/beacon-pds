@@ -3,9 +3,12 @@ package reader
 import (
 	"bufio"
 	"bytes"
+	"encoding/csv"
 	"errors"
 	"fmt"
 	"io"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/codevalve/beacon-pds/internal/odl"
 )
@@ -51,11 +54,19 @@ func Stream(r io.Reader, label *odl.Label, opts Options, onRow func(rowNum int, 
 	if label == nil {
 		return Stats{}, fmt.Errorf("nil label")
 	}
-	if label.RecordBytes <= 0 {
-		return Stats{}, fmt.Errorf("invalid RECORD_BYTES %d", label.RecordBytes)
-	}
 	if len(label.Columns) == 0 {
 		return Stats{}, fmt.Errorf("label defines no columns")
+	}
+	if label.TableOffsetBytes > 0 {
+		if _, err := io.CopyN(io.Discard, r, label.TableOffsetBytes); err != nil {
+			return Stats{}, fmt.Errorf("skip %d header bytes: %w", label.TableOffsetBytes, err)
+		}
+	}
+	if label.Delimiter != "" {
+		return streamDelimited(r, label, opts, onRow)
+	}
+	if label.RecordBytes <= 0 {
+		return Stats{}, fmt.Errorf("invalid RECORD_BYTES %d", label.RecordBytes)
 	}
 
 	for _, col := range label.Columns {
@@ -63,12 +74,6 @@ func Stream(r io.Reader, label *odl.Label, opts Options, onRow func(rowNum int, 
 		if col.StartByte <= 0 || col.Bytes <= 0 || end > label.RecordBytes {
 			return Stats{}, fmt.Errorf("column %q [%d..%d] exceeds RECORD_BYTES (%d)",
 				col.Name, col.StartByte, end, label.RecordBytes)
-		}
-	}
-
-	if label.TableOffsetBytes > 0 {
-		if _, err := io.CopyN(io.Discard, r, label.TableOffsetBytes); err != nil {
-			return Stats{}, fmt.Errorf("skip %d header bytes: %w", label.TableOffsetBytes, err)
 		}
 	}
 
@@ -148,4 +153,70 @@ func handleReject(opts Options, rowErr RowError) error {
 		return opts.OnReject(rowErr)
 	}
 	return rowErr
+}
+
+func streamDelimited(r io.Reader, label *odl.Label, opts Options, onRow func(rowNum int, fields [][]byte) error) (Stats, error) {
+	comma, _ := utf8.DecodeRuneInString(label.Delimiter)
+	if comma == utf8.RuneError {
+		return Stats{}, fmt.Errorf("invalid delimiter %q", label.Delimiter)
+	}
+
+	cr := csv.NewReader(r)
+	cr.Comma = comma
+	cr.FieldsPerRecord = len(label.Columns)
+	cr.ReuseRecord = true
+
+	fields := make([][]byte, len(label.Columns))
+	var stats Stats
+
+	for {
+		if opts.MaxRows > 0 && stats.TotalRows >= opts.MaxRows {
+			break
+		}
+		rec, err := cr.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		stats.TotalRows++
+		rowNum := stats.TotalRows
+
+		if err != nil {
+			rowErr := RowError{
+				RowNumber: rowNum,
+				Reason:    err.Error(),
+			}
+			if handleErr := handleReject(opts, rowErr); handleErr != nil {
+				return stats, handleErr
+			}
+			stats.RejectedRows++
+			continue
+		}
+
+		for i, col := range label.Columns {
+			idx := i
+			if col.Number > 0 && col.Number <= len(rec) {
+				idx = col.Number - 1
+			}
+			fields[i] = []byte(strings.TrimSpace(rec[idx]))
+		}
+
+		if rowErr := onRow(rowNum, fields); rowErr != nil {
+			var re RowError
+			if errors.As(rowErr, &re) {
+				if re.RowNumber == 0 {
+					re.RowNumber = rowNum
+				}
+				if handleErr := handleReject(opts, re); handleErr != nil {
+					return stats, handleErr
+				}
+				stats.RejectedRows++
+			} else {
+				return stats, rowErr
+			}
+		} else {
+			stats.AcceptedRows++
+		}
+	}
+
+	return stats, nil
 }

@@ -73,3 +73,30 @@ func TestStreamStrictFailsLoudly(t *testing.T) {
 		t.Fatal("expected error for mismatched RECORD_BYTES in strict mode, got nil")
 	}
 }
+
+func TestStreamDelimitedCSV(t *testing.T) {
+	label := &odl.Label{
+		Delimiter:        ",",
+		TableOffsetBytes: 12, // skip "TIME,B_MAG\r\n" header
+		Columns: []odl.Column{
+			{Number: 1, Name: "TIME", DataType: "TIME"},
+			{Number: 2, Name: "B_MAG", DataType: "ASCII_REAL"},
+		},
+	}
+
+	input := "TIME,B_MAG\r\n2020-01-01T00:00:00Z, 4.25\r\n2020-01-01T00:01:00Z, 5.50\r\n"
+	var got [][]string
+	stats, err := Stream(strings.NewReader(input), label, Options{}, func(_ int, fields [][]byte) error {
+		got = append(got, []string{string(fields[0]), string(fields[1])})
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("Stream() delimited error: %v", err)
+	}
+	if stats.AcceptedRows != 2 || stats.RejectedRows != 0 {
+		t.Fatalf("unexpected stats: %+v", stats)
+	}
+	if got[0][0] != "2020-01-01T00:00:00Z" || got[0][1] != "4.25" {
+		t.Errorf("unexpected row 0: %v", got[0])
+	}
+}
