@@ -77,6 +77,54 @@ jobs:
 
           allowed_exts = (".parquet", ".metadata.json", ".lbl")
 
+          known_titles = {
+              "P10_HVM_JUP_NEAR_ENC_1MIN": "Pioneer 10 Jupiter Near-Encounter HVM 1-Min Summary (Parquet)",
+              "P11_HVM_JUP_ENC_1MIN": "Pioneer 11 Jupiter Encounter HVM 1-Min Summary (Parquet)",
+              "VG1MAG_1HR_1977_1989": "Voyager 1 Solar Wind Cruise MAG 1-Hour Summary, 1977–1989 (Parquet)",
+              "VG2MAG_1HR_1990_2004": "Voyager 2 Solar Wind Cruise MAG 1-Hour Summary, 1990–2004 (Parquet)",
+              "2004_FGM_KRTP_1M": "Cassini FGM Saturn Orbit Insertion 1-Min Summary, 2004 KRTP (Parquet)",
+          }
+
+          def build_title_and_desc(dataset_dir, files, event_name):
+              meta = {}
+              for f in files:
+                  if f.name.endswith(".metadata.json"):
+                      meta = json.loads(f.read_text(encoding="utf-8"))
+                      break
+
+              src = meta.get("source", {})
+              stats = meta.get("stats", {})
+              product_id = src.get("product_id", dataset_dir.name)
+              dataset_id = src.get("data_set_id", "")
+              coord = src.get("coordinate_system", "")
+              source_url = src.get("source_url", "")
+              rows = stats.get("accepted_rows", 0)
+
+              if event_name == "workflow_dispatch" and os.environ.get("MANUAL_TITLE"):
+                  title = os.environ["MANUAL_TITLE"]
+              elif product_id in known_titles:
+                  title = known_titles[product_id]
+              elif dataset_id:
+                  pretty_prod = product_id.replace("_", " ")
+                  title = f"{pretty_prod} ({dataset_id}) (Parquet)"
+              else:
+                  title = f"{dataset_dir.name.replace('_', ' ')} (Parquet)"
+
+              desc = os.environ["DEPOSIT_DESC"]
+              if meta:
+                  parts = [desc, "", f"**NASA PDS3 Data Set ID:** `{dataset_id}`"]
+                  if product_id:
+                      parts.append(f"**Product ID:** `{product_id}`")
+                  if coord:
+                      parts.append(f"**Coordinate System:** `{coord}`")
+                  if rows:
+                      parts.append(f"**Rows Converted:** {rows:,}")
+                  if source_url:
+                      parts.append(f"**Upstream Source:** {source_url}")
+                  desc = "\n".join(parts)
+
+              return title, desc
+
           for raw_dir in os.environ["TARGET_DIRS"].split():
               dataset_dir = pathlib.Path(raw_dir)
               if not dataset_dir.is_dir():
@@ -93,12 +141,12 @@ jobs:
                   print(f"Skipping {dataset_dir}: no .parquet file found")
                   continue
 
-              title = os.environ["MANUAL_TITLE"] if os.environ["EVENT_NAME"] == "workflow_dispatch" else f"beacon-pds sandbox: {dataset_dir.name} (Parquet)"
+              title, desc = build_title_and_desc(dataset_dir, files_to_upload, os.environ["EVENT_NAME"])
               payload = {
                   "metadata": {
                       "title": title,
                       "upload_type": "dataset",
-                      "description": os.environ["DEPOSIT_DESC"],
+                      "description": desc,
                       "creators": [{"name": os.environ["CREATOR_NAME"]}],
                       "access_right": "open",
                       "license": "cc-zero",
