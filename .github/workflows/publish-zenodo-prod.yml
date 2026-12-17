@@ -38,6 +38,11 @@ on:
         required: true
         default: false
         type: boolean
+      upload_to_zenodo:
+        description: 'Attempt API upload to Zenodo (false = build downloadable GitHub Artifact only)'
+        required: true
+        default: false
+        type: boolean
 
 jobs:
   publish-zenodo-prod:
@@ -68,21 +73,8 @@ jobs:
             curl -fsSL -o "${work}/${tab_name}" "${{ inputs.tab_url }}"
 
             CGO_ENABLED=0 go build -o /tmp/pds32pq ./cmd/pds32pq
-
-            total_lines=$(wc -l < "${work}/${tab_name}")
-            if [ "$total_lines" -gt 500000 ]; then
-              echo "Sharding ${total_lines} rows into 500k-row Parquet parts for reliable Zenodo upload..."
-              split -l 500000 -d -a 2 "${work}/${tab_name}" "${work}/chunk_"
-              for chunk in "${work}"/chunk_*; do
-                idx="${chunk##*chunk_}"
-                /tmp/pds32pq convert "${work}/${lbl_name}" "${work}/${base_name}_part${idx}.parquet" \
-                  --data "${chunk}" --sidecar=false --source-url "${source_url}"
-                rm -f "${chunk}"
-              done
-              (cd "${work}" && sha256sum "${lbl_name}" *.parquet > SHA256SUMS)
-            else
-              /tmp/pds32pq convert "${work}/${lbl_name}" "${work}/${base_name}.parquet" --source-url "${source_url}"
-            fi
+            /tmp/pds32pq convert "${work}/${lbl_name}" "${work}/${base_name}.parquet" --source-url "${source_url}"
+            rm -f "${work}/${tab_name}"
             echo "dir=${work}" >> "$GITHUB_OUTPUT"
           else
             if [ ! -d "${{ inputs.dataset_dir }}" ]; then
@@ -92,7 +84,19 @@ jobs:
             echo "dir=${{ inputs.dataset_dir }}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Upload bundle as GitHub Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zenodo-dataset-bundle
+          path: |
+            ${{ steps.prep.outputs.dir }}/*.parquet
+            ${{ steps.prep.outputs.dir }}/*.metadata.json
+            ${{ steps.prep.outputs.dir }}/*.LBL
+            ${{ steps.prep.outputs.dir }}/*.lbl
+            ${{ steps.prep.outputs.dir }}/SHA256SUMS
+
       - name: Upload to Zenodo Production
+        if: inputs.upload_to_zenodo == true
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           DATASET_DIR: ${{ steps.prep.outputs.dir }}
