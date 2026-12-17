@@ -1,0 +1,186 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T18:18:36Z",
+  "source": {
+    "label_file": "P11_HVM_JUP_ENC_1MIN.LBL",
+    "data_file": "P11_HVM_JUP_ENC_1MIN.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/P11-J-HVM-4-SUMM-1MIN-V1.0/DATA/",
+    "data_set_id": "P11-J-HVM-4-SUMM-1MIN-V1.0",
+    "product_id": "P11_HVM_JUP_ENC_1MIN",
+    "record_bytes": 230,
+    "declared_rows": 30240
+  },
+  "stats": {
+    "total_rows": 100,
+    "accepted_rows": 100,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "P11_HVM_JUP_ENC_1MIN.LBL": "1b542f5c67eafd1dacd11535c258f399132841daecf2aa8692041366d2d3260c",
+    "P11_HVM_JUP_ENC_1MIN.TAB": "0028b4ec2cd492b6e39c4a7f0c392618746b28b5530e2957991c328ca7a4b6e0",
+    "p11_hvm_jup_enc_1min_sample.parquet": "994dea8c255c1d6062c5c69f5976f3bdd6dc61d645943ad8954260f9a29fa09c"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "TIME",
+      "pds_data_type": "TIME",
+      "parquet_type": "TIMESTAMP_MILLIS (UTC)",
+      "start_byte": 1,
+      "bytes": 24,
+      "unit": "N/A",
+      "description": "This column contains time in PDS format yyyy-mm-ddThh:mm:ss.sssZ. The individual elements of the time field can be read using the format (i4,4(1x,i2),1x,f6.3) yr, mon, day, hr, min, sec."
+    },
+    {
+      "column_number": 2,
+      "name": "DELTA_T",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 25,
+      "bytes": 7,
+      "unit": "MILLISECOND",
+      "description": "Length of data averaging window in millisecond."
+    },
+    {
+      "column_number": 3,
+      "name": "BX",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 33,
+      "bytes": 14,
+      "unit": "NANOTESLA",
+      "description": "Average of the X component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 4,
+      "name": "BY",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 47,
+      "bytes": 14,
+      "unit": "NANOTESLA",
+      "description": "Average of the Y component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 5,
+      "name": "BZ",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 61,
+      "bytes": 14,
+      "unit": "NANOTESLA",
+      "description": "Average of the Z component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 6,
+      "name": "BX^2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 75,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the square of the X component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 7,
+      "name": "BXBY",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 89,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the cross product of BX and BY in SJ coordinates."
+    },
+    {
+      "column_number": 8,
+      "name": "BXBZ",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 103,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the cross product of BX and BZ in SJ coordinates."
+    },
+    {
+      "column_number": 9,
+      "name": "BY^2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 117,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the square of the Y component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 10,
+      "name": "BYBZ",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 131,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the cross product of BY and BZ in SJ coordinates."
+    },
+    {
+      "column_number": 11,
+      "name": "BZ^2",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 145,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the square of the Z component of the magnetic field in SJ coordinates."
+    },
+    {
+      "column_number": 12,
+      "name": "BX/|B|",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 159,
+      "bytes": 14,
+      "unit": "N/A",
+      "description": "Magnetic field vector directional cosine in X."
+    },
+    {
+      "column_number": 13,
+      "name": "BY/|B|",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 173,
+      "bytes": 14,
+      "unit": "N/A",
+      "description": "Magnetic field vector directional cosine in Y."
+    },
+    {
+      "column_number": 14,
+      "name": "BZ/|B|",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 187,
+      "bytes": 14,
+      "unit": "N/A",
+      "description": "Magnetic field vector directional cosine in Z."
+    },
+    {
+      "column_number": 15,
+      "name": "|B|",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 201,
+      "bytes": 14,
+      "unit": "NANOTESLA",
+      "description": "Average of the total magnetic field, evaluated as \u003c SQRT(BX^2 + BY^2 + BZ^2) \u003e."
+    },
+    {
+      "column_number": 16,
+      "name": "|B^2|",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 215,
+      "bytes": 14,
+      "unit": "NANOTESLA**2",
+      "description": "Average of the square of the total field magnitude, evaluated as \u003c BX^2 + BY^2 + BZ^2 \u003e."
+    }
+  ]
+}

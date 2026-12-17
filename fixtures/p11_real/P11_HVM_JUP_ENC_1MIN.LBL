@@ -1,0 +1,282 @@
+PDS_VERSION_ID                = PDS3                                          
+DATA_SET_ID                   = "P11-J-HVM-4-SUMM-1MIN-V1.0"                  
+PRODUCT_ID                    = "P11_HVM_JUP_ENC_1MIN"                        
+PRODUCT_TYPE                  = "DATA"                                        
+PRODUCT_CREATION_TIME         = "UNK"                                         
+                                                                              
+RECORD_TYPE                   = FIXED_LENGTH                                  
+RECORD_BYTES                  = 230                                           
+FILE_RECORDS                  = 30240                                         
+                                                                              
+START_TIME                    = 1974-11-24T00:00:00.000Z                      
+STOP_TIME                     = 1974-12-14T23:59:00.000Z                      
+SPACECRAFT_CLOCK_START_COUNT  = "UNK"                                         
+SPACECRAFT_CLOCK_STOP_COUNT   = "UNK"                                         
+                                                                              
+INSTRUMENT_HOST_NAME          = "PIONEER 11"                                  
+INSTRUMENT_HOST_ID            = "P11"                                         
+MISSION_PHASE_NAME            = "PIONEER 11 JUPITER ENCOUNTER"                
+ORBIT_NUMBER                  = "N/A"                                         
+TARGET_NAME                   = "JUPITER"                                     
+INSTRUMENT_NAME               = "VECTOR HELIUM MAGNETOMETER"                  
+INSTRUMENT_ID                 = "HVM"                                         
+NOTE                          = "                                             
+  Magnetic field data in SJ coordinates on PIONEER 11 during the              
+  Jupiter encounter period.  The data set contains 1 minute averages          
+  of the 3 field components, 6 field covariances, 3 directional               
+  cosines, field magnitude, and the square of the field magnitude.            
+"                                                                             
+DESCRIPTION                   = "                                             
+  The spacecraft-centered SJ coordinate is defined based on the               
+  principle directions, PIONEER 11 to Sun (unit vector S) and to              
+  Jupiter (unit vector J). In this system, X is along the direction           
+  of S. Y is defined as J cross S, and Z, X cross Y to complete               
+  the right-handed orthogonal system.                                         
+"                                                                             
+                                                                              
+^TABLE                        = "P11_HVM_JUP_ENC_1MIN.TAB"                    
+OBJECT                        = TABLE                                         
+  INTERCHANGE_FORMAT          = ASCII                                         
+  ROWS                        = 30240                                         
+  COLUMNS                     = 15                                            
+  ROW_BYTES                   = 230                                           
+  SAMPLING_PARAMETER_NAME     = TIME                                          
+  SAMPLING_PARAMETER_UNIT     = MINUTE                                        
+  SAMPLING_PARAMETER_INTERVAL = 1.0                                           
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "TIME"                                        
+    COLUMN_NUMBER             = 1                                             
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = TIME                                          
+    START_BYTE                = 1                                             
+    BYTES                     = 24                                            
+    FORMAT                    = "A24"                                         
+    VALID_MINIMUM             = "N/A"                                         
+    VALID_MAXIMUM             = "N/A"                                         
+    DESCRIPTION               = "                                             
+      This column contains time in PDS format yyyy-mm-ddThh:mm:ss.sssZ.       
+      The individual elements of the time field can be read using the         
+      format (i4,4(1x,i2),1x,f6.3) yr, mon, day, hr, min, sec."               
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "DELTA_T"                                     
+    COLUMN_NUMBER             = 2                                             
+    UNIT                      = "MILLISECOND"                                 
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 25                                            
+    BYTES                     = 7                                             
+    FORMAT                    = "I7"                                          
+    VALID_MINIMUM             = 0                                             
+    VALID_MAXIMUM             = 9999999                                       
+    DESCRIPTION               = "                                             
+      Length of data averaging window in millisecond."                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BX"                                          
+    COLUMN_NUMBER             = 3                                             
+    UNIT                      = "NANOTESLA"                                   
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 33                                            
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the X component of the magnetic field in                     
+      SJ coordinates."                                                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BY"                                          
+    COLUMN_NUMBER             = 4                                             
+    UNIT                      = "NANOTESLA"                                   
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 47                                            
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the Y component of the magnetic field in                     
+      SJ coordinates."                                                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BZ"                                          
+    COLUMN_NUMBER             = 5                                             
+    UNIT                      = "NANOTESLA"                                   
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 61                                            
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the Z component of the magnetic field in                     
+      SJ coordinates."                                                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BX^2"                                        
+    COLUMN_NUMBER             = 6                                             
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 75                                            
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the square of the X component of the magnetic                
+      field in SJ coordinates."                                               
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BXBY"                                        
+    COLUMN_NUMBER             = 7                                             
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 89                                            
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the cross product of BX and BY in SJ coordinates."           
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BXBZ"                                        
+    COLUMN_NUMBER             = 8                                             
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 103                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the cross product of BX and BZ in SJ coordinates."           
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BY^2"                                        
+    COLUMN_NUMBER             = 9                                             
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 117                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the square of the Y component of the magnetic                
+      field in SJ coordinates."                                               
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BYBZ"                                        
+    COLUMN_NUMBER             = 10                                            
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 131                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the cross product of BY and BZ in SJ coordinates."           
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BZ^2"                                        
+    COLUMN_NUMBER             = 11                                            
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 145                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the square of the Z component of the magnetic                
+      field in SJ coordinates."                                               
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BX/|B|"                                      
+    COLUMN_NUMBER             = 12                                            
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 159                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Magnetic field vector directional cosine in X."                         
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BY/|B|"                                      
+    COLUMN_NUMBER             = 13                                            
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 173                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Magnetic field vector directional cosine in Y."                         
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BZ/|B|"                                      
+    COLUMN_NUMBER             = 14                                            
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 187                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = -0.999999E+99                                 
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Magnetic field vector directional cosine in Z."                         
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "|B|"                                         
+    COLUMN_NUMBER             = 15                                            
+    UNIT                      = "NANOTESLA"                                   
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 201                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the total magnetic field, evaluated as                       
+      < SQRT(BX^2 + BY^2 + BZ^2) >."                                          
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "|B^2|"                                       
+    COLUMN_NUMBER             = 16                                            
+    UNIT                      = "NANOTESLA**2"                                
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 215                                           
+    BYTES                     = 14                                            
+    FORMAT                    = "E14.6"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 0.999999E+99                                  
+    DESCRIPTION               = "                                             
+      Average of the square of the total field magnitude,                     
+      evaluated as < BX^2 + BY^2 + BZ^2 >."                                   
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+END_OBJECT                    = TABLE                                         
+END                                                                           

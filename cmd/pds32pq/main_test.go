@@ -43,6 +43,35 @@ func TestCLIInspectAndConvertFixture(t *testing.T) {
 	}
 }
 
+func TestCLIPioneer11SampleFixture(t *testing.T) {
+	lblPath := filepath.Join("..", "..", "fixtures", "p11_real", "P11_HVM_JUP_ENC_1MIN.LBL")
+
+	if err := run([]string{"inspect", lblPath}); err != nil {
+		t.Fatalf("inspect p11 failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "p11_sample.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblPath,
+		outParquet,
+		"--max-rows", "100",
+		"--sidecar",
+	}); err != nil {
+		t.Fatalf("convert p11 failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 100 {
+		t.Fatalf("NumRows = %d, want 100", pf.NumRows())
+	}
+}
+
 func mustOpen(t *testing.T, path string) *os.File {
 	t.Helper()
 	f, err := os.Open(path)
