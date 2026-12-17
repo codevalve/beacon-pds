@@ -1,0 +1,147 @@
+name: Publish Dataset to Zenodo Sandbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_dir:
+        description: 'Directory containing .parquet, .metadata.json, SHA256SUMS, and .LBL'
+        required: true
+        default: 'fixtures/p10_real'
+        type: string
+      title:
+        description: 'Zenodo deposit title'
+        required: true
+        default: 'Pioneer 10 Jupiter Near-Encounter HVM 1-Min Summary (Parquet)'
+        type: string
+      description:
+        description: 'Zenodo deposit description'
+        required: true
+        default: 'NASA PDS3 observations converted to Apache Parquet via beacon-pds (pds32pq), including provenance sidecar and SHA256SUMS.'
+        type: string
+      creator_name:
+        description: 'Creator / publisher name'
+        required: true
+        default: 'CodeValve'
+        type: string
+      publish:
+        description: 'Publish deposit immediately (false = leave as draft)'
+        required: true
+        default: true
+        type: boolean
+
+jobs:
+  publish-zenodo:
+    runs-on: ubuntu-latest
+    environment: sandbox.zenodo.org
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify dataset artifacts exist
+        run: |
+          if [ ! -d "${{ inputs.dataset_dir }}" ]; then
+            echo "Dataset directory not found: ${{ inputs.dataset_dir }}"
+            exit 1
+          fi
+          ls -lh "${{ inputs.dataset_dir }}"
+
+      - name: Upload and publish to Zenodo Sandbox
+        env:
+          ZENODO_TOKEN: ${{ secrets.ANTIGRAVITY_SANDBOX }}
+          DATASET_DIR: ${{ inputs.dataset_dir }}
+          DEPOSIT_TITLE: ${{ inputs.title }}
+          DEPOSIT_DESC: ${{ inputs.description }}
+          CREATOR_NAME: ${{ inputs.creator_name }}
+          DO_PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          import urllib.error
+
+          base = "https://sandbox.zenodo.org/api"
+          token = os.environ["ZENODO_TOKEN"]
+          if not token:
+              raise SystemExit("ANTIGRAVITY_SANDBOX secret is empty")
+
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Content-Type": "application/json",
+          }
+
+          payload = {
+              "metadata": {
+                  "title": os.environ["DEPOSIT_TITLE"],
+                  "upload_type": "dataset",
+                  "description": os.environ["DEPOSIT_DESC"],
+                  "creators": [{"name": os.environ["CREATOR_NAME"]}],
+                  "access_right": "open",
+                  "license": "cc-zero",
+              }
+          }
+
+          req = urllib.request.Request(
+              f"{base}/deposit/depositions",
+              data=json.dumps(payload).encode("utf-8"),
+              headers=headers,
+              method="POST",
+          )
+          with urllib.request.urlopen(req) as resp:
+              dep = json.loads(resp.read().decode("utf-8"))
+
+          dep_id = dep["id"]
+          bucket_url = dep["links"]["bucket"]
+          print(f"Created Zenodo Sandbox deposition ID: {dep_id}")
+
+          dataset_dir = pathlib.Path(os.environ["DATASET_DIR"])
+          allowed_exts = (".parquet", ".metadata.json", ".lbl")
+          uploaded_parquets = []
+
+          for p in sorted(dataset_dir.iterdir()):
+              if not p.is_file():
+                  continue
+              name_lower = p.name.lower()
+              if not (name_lower == "sha256sums" or any(name_lower.endswith(ext) for ext in allowed_exts)):
+                  continue
+              print(f"Uploading {p.name} ({p.stat().st_size} bytes)...")
+              put_req = urllib.request.Request(
+                  f"{bucket_url}/{p.name}",
+                  data=p.read_bytes(),
+                  headers={"Authorization": f"Bearer {token}"},
+                  method="PUT",
+              )
+              with urllib.request.urlopen(put_req) as put_resp:
+                  put_resp.read()
+              if name_lower.endswith(".parquet"):
+                  uploaded_parquets.append(p.name)
+
+          record_url = f"https://sandbox.zenodo.org/deposit/{dep_id}"
+          doi = "(draft - not published)"
+          if os.environ["DO_PUBLISH"].lower() == "true":
+              pub_req = urllib.request.Request(
+                  f"{base}/deposit/depositions/{dep_id}/actions/publish",
+                  data=b"",
+                  headers={"Authorization": f"Bearer {token}"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(pub_req) as pub_resp:
+                  pub = json.loads(pub_resp.read().decode("utf-8"))
+              record_url = f"https://sandbox.zenodo.org/records/{dep_id}"
+              doi = pub.get("doi", "(pending)")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write(f"## Zenodo Sandbox Deposit\n\n")
+                  sf.write(f"- **Record:** {record_url}\n")
+                  sf.write(f"- **DOI:** `{doi}`\n\n")
+                  for pq in uploaded_parquets:
+                      dl_url = f"https://sandbox.zenodo.org/records/{dep_id}/files/{pq}?download=1"
+                      sf.write(f"### DuckDB Test Query (`{pq}`)\n")
+                      sf.write("```sql\n")
+                      sf.write("INSTALL httpfs; LOAD httpfs;\n")
+                      sf.write(f"SELECT * FROM '{dl_url}' LIMIT 5;\n")
+                      sf.write("```\n")
+          PY
