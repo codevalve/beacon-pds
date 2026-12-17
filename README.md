@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/beacon-pds-logo.jpg" width="260" alt="beacon-pds logo" />
+</p>
+
 # beacon-pds
 
 > **Status: Active Prototype (`v0.2`)** — Built for planetary scientists and heliophysics researchers. Feedback, edge-case `.LBL` files, and dataset requests are welcome!
