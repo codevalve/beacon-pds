@@ -229,7 +229,10 @@ jobs:
                               },
                           }],
                       )
-                      entry = init_resp["entries"][0]
+                      entry = next(
+                          (e for e in init_resp.get("entries", []) if e.get("key") == p.name),
+                          init_resp["entries"][-1],
+                      )
                       parts = entry.get("transfer", {}).get("parts") or entry.get("links", {}).get("parts") or []
                       if not parts:
                           raise RuntimeError(f"Multipart init returned no part URLs: {entry}")
