@@ -6,6 +6,23 @@
 
 Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII `.TAB`/`.TXT` pairs into single-file, DuckDB-ready `.parquet` datasets in milliseconds.
 
+## Supported Missions
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/badges/pioneer-10.svg" width="128" height="128" alt="Pioneer 10 Supported" /><br />
+      <strong>Pioneer 10</strong><br />
+      <sub>HVM Magnetometer (PDS3 ASCII)</sub>
+    </td>
+    <td align="center">
+      <img src="docs/badges/pioneer-11.svg" width="128" height="128" alt="Pioneer 11 Supported" /><br />
+      <strong>Pioneer 11</strong><br />
+      <sub>HVM Magnetometer (PDS3 ASCII)</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Why `beacon-pds`?
