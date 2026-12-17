@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/beacon-pds-logo.jpg" width="260" alt="beacon-pds logo" />
+  <img src="docs/beacon-pds-logo.svg" width="240" alt="beacon-pds logo" />
 </p>
 
 # beacon-pds

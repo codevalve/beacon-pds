@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 236" width="280" height="236" role="img" aria-label="beacon-pds logo">
+  <style>
+    .dark-block { fill: #0F172A; }
+    .blue-block { fill: #1D4ED8; }
+    .ray { fill: #E07A00; }
+    .wordmark {
+      fill: #0F172A;
+      font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .dark-block { fill: #334155; }
+      .blue-block { fill: #3B82F6; }
+      .ray { fill: #F59E0B; }
+      .wordmark { fill: #F1F5F9; }
+    }
+  </style>
+
+  <defs>
+    <!-- Cut a clean transparent channel around the diagonal beacon ray -->
+    <mask id="ray-cutout">
+      <rect x="0" y="0" width="280" height="236" fill="#FFFFFF"/>
+      <polygon points="8,180 238,8 272,8 272,38 14,180" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- 4x5 fixed-width Swiss grid (transparent gutters) -->
+  <g mask="url(#ray-cutout)">
+    <!-- Row 0 -->
+    <rect x="8"   y="8"   width="60" height="28" class="blue-block"/>
+    <rect x="76"  y="8"   width="60" height="28" class="dark-block"/>
+    <rect x="144" y="8"   width="60" height="28" class="dark-block"/>
+    <rect x="212" y="8"   width="60" height="28" class="blue-block"/>
+
+    <!-- Row 1 -->
+    <rect x="8"   y="44"  width="60" height="28" class="dark-block"/>
+    <rect x="76"  y="44"  width="60" height="28" class="blue-block"/>
+    <rect x="144" y="44"  width="60" height="28" class="dark-block"/>
+    <rect x="212" y="44"  width="60" height="28" class="dark-block"/>
+
+    <!-- Row 2 -->
+    <rect x="8"   y="80"  width="60" height="28" class="dark-block"/>
+    <rect x="76"  y="80"  width="60" height="28" class="dark-block"/>
+    <rect x="144" y="80"  width="60" height="28" class="blue-block"/>
+    <rect x="212" y="80"  width="60" height="28" class="blue-block"/>
+
+    <!-- Row 3 -->
+    <rect x="8"   y="116" width="60" height="28" class="blue-block"/>
+    <rect x="76"  y="116" width="60" height="28" class="blue-block"/>
+    <rect x="144" y="116" width="60" height="28" class="blue-block"/>
+    <rect x="212" y="116" width="60" height="28" class="dark-block"/>
+
+    <!-- Row 4 -->
+    <rect x="8"   y="152" width="60" height="28" class="dark-block"/>
+    <rect x="76"  y="152" width="60" height="28" class="blue-block"/>
+    <rect x="144" y="152" width="60" height="28" class="dark-block"/>
+    <rect x="212" y="152" width="60" height="28" class="blue-block"/>
+  </g>
+
+  <!-- Diagonal beacon ray -->
+  <polygon points="8,180 248,8 272,8 272,30 14,180" class="ray"/>
+
+  <!-- Wordmark -->
+  <text x="140" y="224" text-anchor="middle" class="wordmark">beacon-pds</text>
+</svg>
