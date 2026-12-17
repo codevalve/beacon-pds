@@ -233,14 +233,21 @@ jobs:
                           (e for e in init_resp.get("entries", []) if e.get("key") == p.name),
                           init_resp["entries"][-1],
                       )
-                      parts = entry.get("transfer", {}).get("parts") or entry.get("links", {}).get("parts") or []
-                      if not parts:
-                          raise RuntimeError(f"Multipart init returned no part URLs: {entry}")
+                      parts_raw = entry.get("transfer", {}).get("parts") or entry.get("links", {}).get("parts")
+                      if isinstance(parts_raw, int) and parts_raw > 0:
+                          part_urls = [
+                              f"{base}/records/{dep_id}/draft/files/{p.name}/content/{idx}"
+                              for idx in range(1, parts_raw + 1)
+                          ]
+                      elif isinstance(parts_raw, list) and parts_raw:
+                          part_urls = [pi["url"] if isinstance(pi, dict) else pi for pi in parts_raw]
+                      else:
+                          raise RuntimeError(f"Multipart init returned unexpected parts: {entry}")
+
                       with open(p, "rb") as fh:
-                          for idx, part_info in enumerate(parts, start=1):
-                              part_url = part_info["url"] if isinstance(part_info, dict) else part_info
+                          for idx, part_url in enumerate(part_urls, start=1):
                               chunk = fh.read(part_size)
-                              print(f"    Uploading part {idx}/{len(parts)} ({len(chunk)} bytes)...")
+                              print(f"    Uploading part {idx}/{len(part_urls)} ({len(chunk)} bytes)...")
                               subprocess.run(
                                   [
                                       "curl", "--http1.1", "--fail-with-body", "-sSL", "--retry", "3", "--retry-delay", "5",
