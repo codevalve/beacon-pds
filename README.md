@@ -20,6 +20,11 @@ Its first CLI tool, **`pds32pq`**, converts PDS3 ODL `.LBL` + fixed-width ASCII 
       <strong>Pioneer 11</strong><br />
       <sub>HVM Magnetometer (PDS3 ASCII)</sub>
     </td>
+    <td align="center">
+      <img src="docs/badges/voyager.svg" width="128" height="128" alt="Voyager Planned" /><br />
+      <strong>Voyager 1 &amp; 2</strong><br />
+      <sub>Cruise Magnetometer (Next)</sub>
+    </td>
   </tr>
 </table>
 
