@@ -1,0 +1,145 @@
+PDS_VERSION_ID                = PDS3                                          
+DATA_SET_ID                   = "P10-J-HVM-4-SUMM-NEAR-ENC-1MIN-V1.0"         
+PRODUCT_ID                    = "P10_HVM_JUP_NEAR_ENC_1MIN"                   
+PRODUCT_TYPE                  = "DATA"                                        
+PRODUCT_CREATION_TIME         = "UNK"                                         
+                                                                              
+RECORD_TYPE                   = FIXED_LENGTH                                  
+RECORD_BYTES                  = 98                                            
+FILE_RECORDS                  = 413                                           
+                                                                              
+START_TIME                    = 1973-12-03T21:50:58.560                       
+STOP_TIME                     = 1973-12-04T07:54:02.880                       
+SPACECRAFT_CLOCK_START_COUNT  = "UNK"                                         
+SPACECRAFT_CLOCK_STOP_COUNT   = "UNK"                                         
+                                                                              
+INSTRUMENT_HOST_NAME          = "PIONEER 10"                                  
+INSTRUMENT_HOST_ID            = "P10"                                         
+MISSION_PHASE_NAME            = "PIONEER 10 JUPITER ENCOUNTER"                
+TARGET_NAME                   = "JUPITER"                                     
+INSTRUMENT_NAME               = "VECTOR HELIUM MAGNETOMETER"                  
+INSTRUMENT_ID                 = "HVM"                                         
+DESCRIPTION                   = "                                             
+      Pioneer 10 HVM 1 minute averaged magnetic field data from the Jupiter   
+      encounter in JG coordinates. The data cover 1973-12-03T21:50 to         
+      1973-12-04T07:54."                                                      
+                                                                              
+^TABLE                        = "P10_HVM_JUP_NEAR_ENC_1MIN.TAB"               
+OBJECT                        = TABLE                                         
+  INTERCHANGE_FORMAT          = ASCII                                         
+  ROWS                        = 413                                           
+  COLUMNS                     = 7                                             
+  ROW_BYTES                   = 98                                            
+  SAMPLING_PARAMETER_NAME     = TIME                                          
+  SAMPLING_PARAMETER_UNIT     = MINUTE                                        
+  SAMPLING_PARAMETER_INTERVAL = 1.0                                           
+  DESCRIPTION                   = "                                           
+      JG coordinates is defined as the X axis in the direction of G, the      
+      equatorial vector lying in the System III Prime Meridian, 1957.0;       
+      the Z axis in the direction of J, the spin axis of Jupiter; and         
+      the Y axis parallel to Jupiter's equatorial plane and completing        
+      the right-handed orthogonal system."                                    
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "TIME"                                        
+    COLUMN_NUMBER             = 1                                             
+    UNIT                      = "N/A"                                         
+    DATA_TYPE                 = TIME                                          
+    START_BYTE                = 1                                             
+    BYTES                     = 24                                            
+    FORMAT                    = "A24"                                         
+    VALID_MINIMUM             = "N/A"                                         
+    VALID_MAXIMUM             = "N/A"                                         
+    DESCRIPTION               = "                                             
+      Ground received time. This column contains time in PDS format           
+      yyyy-mm-ddThh:mm:ss.sssZ. The individual elements of the time           
+      field can be read using the format (i4,4(1x,i2),1x,f6.3) yr,            
+      mon, day, hr, min, sec."                                                
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "R"                                           
+    COLUMN_NUMBER             = 2                                             
+    UNIT                      = "RADII"                                       
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 25                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 9999999.9999                                  
+    DESCRIPTION               = "                                             
+      Distance of Pioneer from Jupiter, in Jupiter radii."                    
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "LAT"                                         
+    COLUMN_NUMBER             = 3                                             
+    UNIT                      = "DEGREE"                                      
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 37                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = -90.0                                         
+    VALID_MAXIMUM             = 90.0                                          
+    DESCRIPTION               = "                                             
+      Latitude of Pioneer in Jupiter-centered JG system."                     
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "LON"                                         
+    COLUMN_NUMBER             = 4                                             
+    UNIT                      = "DEGREE"                                      
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 49                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = 0.0                                           
+    VALID_MAXIMUM             = 360.0                                         
+    DESCRIPTION               = "                                             
+      Longitude of Pioneer in Jupiter-centered JG system."                    
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BX"                                          
+    COLUMN_NUMBER             = 5                                             
+    UNIT                      = "GAMMA"                                       
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 61                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = -999999.9999                                  
+    VALID_MAXIMUM             = 9999999.9999                                  
+    DESCRIPTION               = "                                             
+      X-component of the magnetic field in JG system."                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BY"                                          
+    COLUMN_NUMBER             = 6                                             
+    UNIT                      = "GAMMA"                                       
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 73                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = -999999.9999                                  
+    VALID_MAXIMUM             = 9999999.9999                                  
+    DESCRIPTION               = "                                             
+      Y-component of the magnetic field in JG system."                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+  OBJECT                      = COLUMN                                        
+    NAME                      = "BZ"                                          
+    COLUMN_NUMBER             = 7                                             
+    UNIT                      = "GAMMA"                                       
+    DATA_TYPE                 = ASCII_REAL                                    
+    START_BYTE                = 85                                            
+    BYTES                     = 12                                            
+    FORMAT                    = "F12.4"                                       
+    VALID_MINIMUM             = -999999.9999                                  
+    VALID_MAXIMUM             = 9999999.9999                                  
+    DESCRIPTION               = "                                             
+      Z-component of the magnetic field in JG system."                        
+  END_OBJECT                  = COLUMN                                        
+                                                                              
+END_OBJECT                    = TABLE                                         
+END                                                                           

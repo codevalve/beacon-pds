@@ -1,0 +1,63 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/parquet-go/parquet-go"
+)
+
+func TestCLIInspectAndConvertFixture(t *testing.T) {
+	lblPath := filepath.Join("..", "..", "fixtures", "P10_MAG_1HR.LBL")
+
+	if err := run([]string{"inspect", lblPath}); err != nil {
+		t.Fatalf("inspect failed: %v", err)
+	}
+
+	outDir := t.TempDir()
+	outParquet := filepath.Join(outDir, "p10_mag_1hr.parquet")
+
+	if err := run([]string{
+		"convert",
+		lblPath,
+		outParquet,
+		"--sidecar",
+		"--source-url", "https://pds-ppi.igpp.ucla.edu/example",
+	}); err != nil {
+		t.Fatalf("convert failed: %v", err)
+	}
+
+	pf, err := parquet.OpenFile(mustOpen(t, outParquet), fileSize(t, outParquet))
+	if err != nil {
+		t.Fatalf("parquet.OpenFile() error: %v", err)
+	}
+	if pf.NumRows() != 4 {
+		t.Fatalf("NumRows = %d, want 4", pf.NumRows())
+	}
+
+	for _, name := range []string{"p10_mag_1hr.parquet", "p10_mag_1hr.metadata.json", "SHA256SUMS"} {
+		if _, err := os.Stat(filepath.Join(outDir, name)); err != nil {
+			t.Errorf("expected output file %s: %v", name, err)
+		}
+	}
+}
+
+func mustOpen(t *testing.T, path string) *os.File {
+	t.Helper()
+	f, err := os.Open(path)
+	if err != nil {
+		t.Fatalf("open %s: %v", path, err)
+	}
+	t.Cleanup(func() { _ = f.Close() })
+	return f
+}
+
+func fileSize(t *testing.T, path string) int64 {
+	t.Helper()
+	fi, err := os.Stat(path)
+	if err != nil {
+		t.Fatalf("stat %s: %v", path, err)
+	}
+	return fi.Size()
+}

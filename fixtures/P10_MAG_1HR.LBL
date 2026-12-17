@@ -1,0 +1,59 @@
+PDS_VERSION_ID                  = PDS3
+/* Sample Pioneer 10 Magnetometer Hourly Average Fixture */
+RECORD_TYPE                     = FIXED_LENGTH
+RECORD_BYTES                    = 48
+FILE_RECORDS                    = 4
+DATA_SET_ID                     = "P10-J-MAG-4-SUMM-1HR-V1.0"
+PRODUCT_ID                      = "P10_MAG_1HR_SAMPLE"
+COORDINATE_SYSTEM_NAME          = "RTN"
+^TABLE                          = "P10_MAG_1HR.TAB"
+
+OBJECT                          = TABLE
+  INTERCHANGE_FORMAT            = ASCII
+  ROWS                          = 4
+  COLUMNS                       = 4
+  ROW_BYTES                     = 48
+
+  OBJECT                        = COLUMN
+    COLUMN_NUMBER               = 1
+    NAME                        = "TIMESTAMP"
+    DATA_TYPE                   = TIME
+    START_BYTE                  = 1
+    BYTES                       = 20
+    DESCRIPTION                 = "Spacecraft event time in UTC ISO-8601 format."
+  END_OBJECT                    = COLUMN
+
+  OBJECT                        = COLUMN
+    COLUMN_NUMBER               = 2
+    NAME                        = "B_R"
+    DATA_TYPE                   = ASCII_REAL
+    START_BYTE                  = 22
+    BYTES                       = 10
+    UNIT                        = "NANOTESLA"
+    MISSING_CONSTANT            = -9999.99
+    DESCRIPTION                 = "Radial magnetic field component."
+  END_OBJECT                    = COLUMN
+
+  OBJECT                        = COLUMN
+    COLUMN_NUMBER               = 3
+    NAME                        = "B_MAG"
+    DATA_TYPE                   = ASCII_REAL
+    START_BYTE                  = 33
+    BYTES                       = 10
+    UNIT                        = "NANOTESLA"
+    MISSING_CONSTANT            = 999.99
+    DESCRIPTION                 = "Magnetic field magnitude."
+  END_OBJECT                    = COLUMN
+
+  OBJECT                        = COLUMN
+    COLUMN_NUMBER               = 4
+    NAME                        = "SAMPLES"
+    DATA_TYPE                   = ASCII_INTEGER
+    START_BYTE                  = 44
+    BYTES                       = 4
+    UNIT                        = "COUNT"
+    MISSING_CONSTANT            = -99
+    DESCRIPTION                 = "Number of valid samples in hourly average."
+  END_OBJECT                    = COLUMN
+END_OBJECT                      = TABLE
+END

@@ -1,0 +1,96 @@
+{
+  "tool": "pds32pq",
+  "version": "0.2.0",
+  "generated_at": "2026-12-17T15:26:44Z",
+  "source": {
+    "label_file": "P10_HVM_JUP_NEAR_ENC_1MIN.LBL",
+    "data_file": "P10_HVM_JUP_NEAR_ENC_1MIN.TAB",
+    "source_url": "https://pds-ppi.igpp.ucla.edu/data/P10-J-HVM-4-SUMM-NEAR-ENC-1MIN-V1.0/DATA/",
+    "data_set_id": "P10-J-HVM-4-SUMM-NEAR-ENC-1MIN-V1.0",
+    "product_id": "P10_HVM_JUP_NEAR_ENC_1MIN",
+    "record_bytes": 98,
+    "declared_rows": 413
+  },
+  "stats": {
+    "total_rows": 413,
+    "accepted_rows": 413,
+    "rejected_rows": 0
+  },
+  "sha256_checksums": {
+    "P10_HVM_JUP_NEAR_ENC_1MIN.LBL": "28bce3c937d0fc28c48e4d50729ea6ecdcc5aed76c150f7492e87abec74962ee",
+    "P10_HVM_JUP_NEAR_ENC_1MIN.TAB": "3bf81813b8c16e227ed31a0fa44a5d939da09ecdc632bb3c1b41421fe811562b",
+    "p10_hvm_jup_near_enc_1min.parquet": "3375c94a45561fefc0b6ab3f401374d01d6808b0b224f47fd6973c34c9b4d799"
+  },
+  "columns": [
+    {
+      "column_number": 1,
+      "name": "TIME",
+      "pds_data_type": "TIME",
+      "parquet_type": "TIMESTAMP_MILLIS (UTC)",
+      "start_byte": 1,
+      "bytes": 24,
+      "unit": "N/A",
+      "description": "Ground received time. This column contains time in PDS format yyyy-mm-ddThh:mm:ss.sssZ. The individual elements of the time field can be read using the format (i4,4(1x,i2),1x,f6.3) yr, mon, day, hr, min, sec."
+    },
+    {
+      "column_number": 2,
+      "name": "R",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 25,
+      "bytes": 12,
+      "unit": "RADII",
+      "description": "Distance of Pioneer from Jupiter, in Jupiter radii."
+    },
+    {
+      "column_number": 3,
+      "name": "LAT",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 37,
+      "bytes": 12,
+      "unit": "DEGREE",
+      "description": "Latitude of Pioneer in Jupiter-centered JG system."
+    },
+    {
+      "column_number": 4,
+      "name": "LON",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 49,
+      "bytes": 12,
+      "unit": "DEGREE",
+      "description": "Longitude of Pioneer in Jupiter-centered JG system."
+    },
+    {
+      "column_number": 5,
+      "name": "BX",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 61,
+      "bytes": 12,
+      "unit": "GAMMA",
+      "description": "X-component of the magnetic field in JG system."
+    },
+    {
+      "column_number": 6,
+      "name": "BY",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 73,
+      "bytes": 12,
+      "unit": "GAMMA",
+      "description": "Y-component of the magnetic field in JG system."
+    },
+    {
+      "column_number": 7,
+      "name": "BZ",
+      "pds_data_type": "ASCII_REAL",
+      "parquet_type": "DOUBLE",
+      "start_byte": 85,
+      "bytes": 12,
+      "unit": "GAMMA",
+      "description": "Z-component of the magnetic field in JG system."
+    }
+  ]
+}
