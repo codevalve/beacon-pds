@@ -44,20 +44,25 @@ jobs:
               ext=".exe"
             fi
 
-            stage="dist/pds32pq_${VERSION}_${GOOS}_${GOARCH}"
+            stage="dist/beacon-pds_${VERSION}_${GOOS}_${GOARCH}"
             mkdir -p "$stage"
             CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
               -trimpath \
               -ldflags "-s -w -X main.version=${VERSION}" \
               -o "${stage}/pds32pq${ext}" \
               ./cmd/pds32pq
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build \
+              -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
+              -o "${stage}/pds42pq${ext}" \
+              ./cmd/pds42pq
 
             cp README.md LICENSE "$stage/"
 
             if [ "$GOOS" = "windows" ]; then
-              (cd dist && zip -r "pds32pq_${VERSION}_${GOOS}_${GOARCH}.zip" "pds32pq_${VERSION}_${GOOS}_${GOARCH}")
+              (cd dist && zip -r "beacon-pds_${VERSION}_${GOOS}_${GOARCH}.zip" "beacon-pds_${VERSION}_${GOOS}_${GOARCH}")
             else
-              tar -C dist -czf "dist/pds32pq_${VERSION}_${GOOS}_${GOARCH}.tar.gz" "pds32pq_${VERSION}_${GOOS}_${GOARCH}"
+              tar -C dist -czf "dist/beacon-pds_${VERSION}_${GOOS}_${GOARCH}.tar.gz" "beacon-pds_${VERSION}_${GOOS}_${GOARCH}"
             fi
             rm -rf "$stage"
           done

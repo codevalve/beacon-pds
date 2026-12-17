@@ -85,6 +85,7 @@ jobs:
               "2004_FGM_KRTP_1M": "Cassini FGM Saturn Orbit Insertion 1-Min Summary, 2004 KRTP (Parquet)",
               "GASPRA_SUMM_RTN": "Galileo Asteroid 951 Gaspra Flyby MAG Summary, RTN (Parquet)",
               "MAGMSOSCIAVG11082_60_V08_TAB": "MESSENGER Mercury Orbit Insertion MAG 60s Summary, 2011 MSO (Parquet)",
+              "mvn_mag_l2_2014283ss1s_20141010": "MAVEN Mars Sun-State MAG 1-Sec Calibrated, 2014-10-10 (Parquet)",
           }
 
           def build_title_and_desc(dataset_dir, files, event_name):
