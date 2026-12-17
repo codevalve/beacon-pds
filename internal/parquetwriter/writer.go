@@ -12,6 +12,7 @@ import (
 	"github.com/codevalve/beacon-pds/internal/reader"
 	"github.com/parquet-go/parquet-go"
 	"github.com/parquet-go/parquet-go/compress"
+	"github.com/parquet-go/parquet-go/compress/zstd"
 	"github.com/parquet-go/parquet-go/encoding"
 )
 
@@ -125,7 +126,7 @@ func New(out io.Writer, label *odl.Label) (*Writer, error) {
 		return nil, err
 	}
 
-	cfg, err := parquet.NewWriterConfig(schema)
+	cfg, err := parquet.NewWriterConfig(schema, parquet.Compression(&zstd.Codec{Level: zstd.SpeedDefault}))
 	if err != nil {
 		return nil, fmt.Errorf("parquet writer config: %w", err)
 	}
