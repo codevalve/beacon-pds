@@ -186,30 +186,87 @@ jobs:
           bucket_url = dep["links"]["bucket"]
 
           uploaded_parquets = []
+          part_size = 5 * 1024 * 1024  # 5 MiB chunks stay well below nginx single-request limits
           for p in files_to_upload:
-              print(f"  Uploading {p.name} ({p.stat().st_size} bytes)...")
-              # Use Zenodo's native InvenioRDM 3-step draft file upload (init -> content -> commit)
-              # which avoids legacy /api/files bucket proxy 500s on ~100MB+ files.
-              api_json(
-                  f"{base}/records/{dep_id}/draft/files",
-                  method="POST",
-                  body=[{"key": p.name}],
-              )
-              subprocess.run(
-                  [
-                      "curl", "--http1.1", "--fail-with-body", "-sSL", "--retry", "3", "--retry-delay", "5",
-                      "-H", f"Authorization: Bearer {token}",
-                      "-H", "Content-Type: application/octet-stream",
-                      "-H", "Expect:",
-                      "-T", str(p),
-                      f"{base}/records/{dep_id}/draft/files/{p.name}/content",
-                  ],
-                  check=True,
-              )
-              api_json(
-                  f"{base}/records/{dep_id}/draft/files/{p.name}/commit",
-                  method="POST",
-              )
+              file_size = p.stat().st_size
+              print(f"  Uploading {p.name} ({file_size} bytes)...")
+
+              if file_size <= part_size:
+                  api_json(
+                      f"{base}/records/{dep_id}/draft/files",
+                      method="POST",
+                      body=[{"key": p.name}],
+                  )
+                  subprocess.run(
+                      [
+                          "curl", "--http1.1", "--fail-with-body", "-sSL", "--retry", "3", "--retry-delay", "5",
+                          "-H", f"Authorization: Bearer {token}",
+                          "-H", "Content-Type: application/octet-stream",
+                          "-H", "Expect:",
+                          "-T", str(p),
+                          f"{base}/records/{dep_id}/draft/files/{p.name}/content",
+                      ],
+                      check=True,
+                  )
+                  api_json(
+                      f"{base}/records/{dep_id}/draft/files/{p.name}/commit",
+                      method="POST",
+                  )
+              else:
+                  # Try InvenioRDM multipart transfer first; fall back to legacy multipart POST if unsupported
+                  num_parts = (file_size + part_size - 1) // part_size
+                  try:
+                      init_resp = api_json(
+                          f"{base}/records/{dep_id}/draft/files",
+                          method="POST",
+                          body=[{
+                              "key": p.name,
+                              "size": file_size,
+                              "transfer": {
+                                  "type": "M",
+                                  "parts": num_parts,
+                                  "part_size": part_size,
+                              },
+                          }],
+                      )
+                      entry = init_resp["entries"][0]
+                      parts = entry.get("transfer", {}).get("parts") or entry.get("links", {}).get("parts") or []
+                      if not parts:
+                          raise RuntimeError(f"Multipart init returned no part URLs: {entry}")
+                      with open(p, "rb") as fh:
+                          for idx, part_info in enumerate(parts, start=1):
+                              part_url = part_info["url"] if isinstance(part_info, dict) else part_info
+                              chunk = fh.read(part_size)
+                              print(f"    Uploading part {idx}/{len(parts)} ({len(chunk)} bytes)...")
+                              subprocess.run(
+                                  [
+                                      "curl", "--http1.1", "--fail-with-body", "-sSL", "--retry", "3", "--retry-delay", "5",
+                                      "-X", "PUT",
+                                      "-H", f"Authorization: Bearer {token}",
+                                      "-H", "Content-Type: application/octet-stream",
+                                      "-H", "Expect:",
+                                      "--data-binary", "@-",
+                                      part_url,
+                                  ],
+                                  input=chunk,
+                                  check=True,
+                              )
+                      api_json(
+                          f"{base}/records/{dep_id}/draft/files/{p.name}/commit",
+                          method="POST",
+                      )
+                  except Exception as exc:
+                      print(f"    Multipart draft API unavailable ({exc}); trying legacy multipart POST...")
+                      subprocess.run(
+                          [
+                              "curl", "--http1.1", "--fail-with-body", "-sSL", "--retry", "3", "--retry-delay", "5",
+                              "-H", f"Authorization: Bearer {token}",
+                              "-F", f"file=@{p}",
+                              f"{base}/deposit/depositions/{dep_id}/files",
+                          ],
+                          check=True,
+                      )
+
               if p.name.lower().endswith(".parquet"):
                   uploaded_parquets.append(p.name)
 
