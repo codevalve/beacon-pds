@@ -142,6 +142,8 @@ jobs:
                   continue
 
               title, desc = build_title_and_desc(dataset_dir, files_to_upload, os.environ["EVENT_NAME"])
+              auth_hdr = {"Authorization": f"Bearer {token}"}
+              json_hdr = {**auth_hdr, "Content-Type": "application/json"}
               payload = {
                   "metadata": {
                       "title": title,
@@ -153,21 +155,48 @@ jobs:
                   }
               }
 
-              req = urllib.request.Request(
-                  f"{base}/deposit/depositions",
-                  data=json.dumps(payload).encode("utf-8"),
-                  headers={
-                      "Authorization": f"Bearer {token}",
-                      "Content-Type": "application/json",
-                  },
-                  method="POST",
-              )
-              with urllib.request.urlopen(req) as resp:
-                  dep = json.loads(resp.read().decode("utf-8"))
+              def api_json(url, method="GET", body=None):
+                  data = json.dumps(body).encode("utf-8") if body is not None else (b"" if method == "POST" else None)
+                  hdrs = json_hdr if body is not None else auth_hdr
+                  r = urllib.request.Request(url, data=data, headers=hdrs, method=method)
+                  with urllib.request.urlopen(r) as resp:
+                      raw = resp.read().decode("utf-8")
+                      return json.loads(raw) if raw else {}
+
+              # Check if a matching Sandbox deposit already exists so we version in place
+              existing = None
+              for d in api_json(f"{base}/deposit/depositions?size=100"):
+                  if d.get("title") == title or d.get("metadata", {}).get("title") == title:
+                      existing = d
+                      break
+
+              if existing is not None:
+                  if not existing.get("submitted", False):
+                      dep = existing
+                      print(f"[{dataset_dir}] Reusing existing unpublished draft ID: {dep['id']}")
+                  else:
+                      nv = api_json(f"{base}/deposit/depositions/{existing['id']}/actions/newversion", method="POST")
+                      latest_draft_url = nv.get("links", {}).get("latest_draft")
+                      dep = api_json(latest_draft_url) if latest_draft_url else nv
+                      print(f"[{dataset_dir}] Created new version draft ID: {dep['id']} (from {existing['id']})")
+
+                  # Clear inherited/stale files from the draft before uploading fresh ones
+                  for fobj in api_json(f"{base}/deposit/depositions/{dep['id']}/files"):
+                      req_del = urllib.request.Request(
+                          f"{base}/deposit/depositions/{dep['id']}/files/{fobj['id']}",
+                          headers=auth_hdr,
+                          method="DELETE",
+                      )
+                      with urllib.request.urlopen(req_del) as del_resp:
+                          del_resp.read()
+
+                  dep = api_json(f"{base}/deposit/depositions/{dep['id']}", method="PUT", body=payload)
+              else:
+                  dep = api_json(f"{base}/deposit/depositions", method="POST", body=payload)
+                  print(f"[{dataset_dir}] Created Zenodo Sandbox deposition ID: {dep['id']}")
 
               dep_id = dep["id"]
               bucket_url = dep["links"]["bucket"]
-              print(f"[{dataset_dir}] Created Zenodo Sandbox deposition ID: {dep_id}")
 
               uploaded_parquets = []
               for p in files_to_upload:
