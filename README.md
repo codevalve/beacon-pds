@@ -14,41 +14,44 @@ Its CLI tools—**`pds32pq`** (PDS3 ODL `.LBL` + ASCII `.TAB`) and **`pds42pq`**
 
 <table>
   <tr>
-    <td align="center">
-      <img src="docs/badges/pioneer-10.svg" width="128" height="128" alt="Pioneer 10 Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/pioneer-10.svg" width="112" height="112" alt="Pioneer 10 Supported" /><br />
       <strong>Pioneer 10</strong><br />
-      <sub>HVM Magnetometer (PDS3 ASCII)</sub>
+      <sub>HVM Magnetometer (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/pioneer-11.svg" width="128" height="128" alt="Pioneer 11 Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/pioneer-11.svg" width="112" height="112" alt="Pioneer 11 Supported" /><br />
       <strong>Pioneer 11</strong><br />
-      <sub>HVM Magnetometer (PDS3 ASCII)</sub>
+      <sub>HVM Magnetometer (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/voyager.svg" width="128" height="128" alt="Voyager Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/voyager.svg" width="112" height="112" alt="Voyager Supported" /><br />
       <strong>Voyager 1 &amp; 2</strong><br />
-      <sub>Cruise Magnetometer (PDS3 ASCII)</sub>
+      <sub>Cruise Magnetometer (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/cassini.svg" width="128" height="128" alt="Cassini Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/cassini.svg" width="112" height="112" alt="Cassini Supported" /><br />
       <strong>Cassini</strong><br />
-      <sub>FGM Magnetometer (PDS3 ASCII)</sub>
+      <sub>FGM Magnetometer (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/galileo.svg" width="128" height="128" alt="Galileo Supported" /><br />
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/galileo.svg" width="112" height="112" alt="Galileo Supported" /><br />
       <strong>Galileo</strong><br />
-      <sub>MAG Asteroid Flyby (PDS3 ASCII)</sub>
+      <sub>MAG Asteroid Flyby (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/messenger.svg" width="128" height="128" alt="MESSENGER Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/messenger.svg" width="112" height="112" alt="MESSENGER Supported" /><br />
       <strong>MESSENGER</strong><br />
-      <sub>Mercury MSO MAG (PDS3 ASCII)</sub>
+      <sub>Mercury MSO MAG (PDS3)</sub>
     </td>
-    <td align="center">
-      <img src="docs/badges/maven.svg" width="128" height="128" alt="MAVEN Supported" /><br />
+    <td align="center" valign="top" width="170">
+      <img src="docs/badges/maven.svg" width="112" height="112" alt="MAVEN Supported" /><br />
       <strong>MAVEN</strong><br />
       <sub>Mars MAG 1s (PDS4 XML)</sub>
     </td>
+    <td align="center" valign="top" width="170"></td>
   </tr>
 </table>
 
